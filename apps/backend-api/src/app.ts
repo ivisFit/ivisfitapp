@@ -44,6 +44,10 @@ export function createApp() {
     res.json({ status: "ok" });
   });
 
+  app.get("/api/health", (_req, res) => {
+    res.json({ status: "ok" });
+  });
+
   app.use("/api", requireAuth, apiRouter);
 
   app.use(errorHandler);

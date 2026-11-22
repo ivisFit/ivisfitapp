@@ -10,6 +10,7 @@
     "seed:mediciones-juana": "tsx scripts/seed-mediciones-juana.ts",
     "seed:alimentos": "tsx scripts/seed-alimentos.ts",
     "seed:plan-gaston": "tsx scripts/seed-plan-nutricional-gaston.ts",
+    "seed:alumna-prueba": "tsx scripts/seed-alumna-prueba.ts",
     "seed:rutina-alumna-prueba": "tsx scripts/seed-rutina-alumna-prueba.ts",
     "sync:rutina-videos": "tsx scripts/sync-rutina-videos-from-templates.ts"
   },
@@ -17,10 +18,12 @@
     "@ivisfit/auth": "workspace:*",
     "@ivisfit/database": "workspace:*",
     "@ivisfit/mail": "workspace:*",
+    "better-auth": "^1.2.8",
     "cors": "^2.8.5",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
-    "@google/genai": "^1.30.0"
+    "@google/genai": "^1.30.0",
+    "mongoose": "^8.15.1"
   },
   "devDependencies": {
     "@ivisfit/typescript-config": "workspace:*",

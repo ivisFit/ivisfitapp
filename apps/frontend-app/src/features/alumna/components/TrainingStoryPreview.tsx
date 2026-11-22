@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { VideoPlayIcon, RestTimerIcon } from "@/components/icons/exercise-action-icons";
 import { YoutubePlayer } from "@/components/YoutubePlayer";
 import { DayIntroMedia } from "@/features/alumna/components/DayIntroMedia";
+import { ExerciseDayPlaylistModal } from "@/features/alumna/components/ExerciseDayPlaylistModal";
 import { ExerciseWeightLog } from "@/features/alumna/components/ExerciseWeightLog";
 import { RestTimerModal } from "@/features/alumna/components/RestTimerModal";
 import {
@@ -21,6 +22,7 @@ import {
   type DayStoryStep,
 } from "@/features/alumna/lib/rutina-day";
 import {
+  filterEjerciciosConVideo,
   getYoutubeEmbedUrl,
   getYoutubeThumbnailUrl,
   getYoutubeWatchUrl,
@@ -181,6 +183,10 @@ export function TrainingStoryPreview({
   );
   const [stepIndex, setStepIndex] = useState(0);
   const [selectedVideoKey, setSelectedVideoKey] = useState<string | null>(null);
+  const [playlistOpen, setPlaylistOpen] = useState(false);
+  const [playlistInitialExerciseId, setPlaylistInitialExerciseId] = useState<
+    string | undefined
+  >();
   const [restTimerExerciseKey, setRestTimerExerciseKey] = useState<string | null>(
     null,
   );
@@ -215,6 +221,11 @@ export function TrainingStoryPreview({
   const subtitle =
     story?.subtitle ?? `${dayInfo.nombreDia} · Semana ${dayInfo.numeroSemana}`;
   const totalExercises = dayInfo.ejercicios.length;
+  const playlistTracks = useMemo(
+    () => filterEjerciciosConVideo(dayInfo.ejercicios),
+    [dayInfo.ejercicios],
+  );
+  const hasPlaylistVideos = playlistTracks.length > 0;
   const completedIdSet = useMemo(() => new Set(completedIds), [completedIds]);
   const completedCount = dayInfo.ejercicios.filter((ejercicio) =>
     isPlanExerciseDone(ejercicio, completedIdSet, logsByEjercicioId),
@@ -317,6 +328,17 @@ export function TrainingStoryPreview({
     if (nextIndex < 0) return;
     setStepIndex(nextIndex);
     setRestTimerExerciseKey(null);
+  }
+
+  function openPlaylist(exerciseId?: string) {
+    setSelectedVideoKey(null);
+    setPlaylistInitialExerciseId(exerciseId);
+    setPlaylistOpen(true);
+  }
+
+  function closePlaylist() {
+    setPlaylistOpen(false);
+    setPlaylistInitialExerciseId(undefined);
   }
 
   function goNext() {
@@ -465,13 +487,24 @@ export function TrainingStoryPreview({
               ) : (
                 <span />
               )}
-              <button
-                type="button"
-                className="training-story__nav-btn training-story__nav-btn--primary"
-                onClick={goNext}
-              >
-                Empezar
-              </button>
+              <div className="training-story__nav-actions">
+                {hasPlaylistVideos ? (
+                  <button
+                    type="button"
+                    className="training-story__nav-btn training-story__nav-btn--ghost"
+                    onClick={() => openPlaylist()}
+                  >
+                    Ver playlist
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="training-story__nav-btn training-story__nav-btn--primary"
+                  onClick={goNext}
+                >
+                  Empezar
+                </button>
+              </div>
             </nav>
           </div>
         ) : null}
@@ -580,6 +613,17 @@ export function TrainingStoryPreview({
                 >
                   <VideoPlayIcon size={18} />
                   <span className="training-story__action-label">Video</span>
+                </button>
+              ) : null}
+              {hasPlaylistVideos ? (
+                <button
+                  className="training-story__action-btn"
+                  type="button"
+                  aria-label="Ver playlist del día"
+                  onClick={() => openPlaylist(activeEjercicio.id)}
+                >
+                  <VideoPlayIcon size={18} />
+                  <span className="training-story__action-label">Playlist</span>
                 </button>
               ) : null}
               <button
@@ -744,6 +788,14 @@ export function TrainingStoryPreview({
           ejercicioNombre={activeEjercicio.nombre}
           descansoSegundos={activeEjercicio.descansoSegundos}
           onClose={() => setRestTimerExerciseKey(null)}
+        />
+      ) : null}
+
+      {playlistOpen ? (
+        <ExerciseDayPlaylistModal
+          ejercicios={dayInfo.ejercicios}
+          initialExerciseId={playlistInitialExerciseId}
+          onClose={closePlaylist}
         />
       ) : null}
     </section>

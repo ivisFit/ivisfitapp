@@ -50,7 +50,7 @@ function describeHttpStatus(status: number): string {
     case 413:
       return "La solicitud es demasiado grande.";
     case 502:
-      return "No se pudo conectar con el servidor de la API. Si administrás el sitio, revisá que API_URL esté configurado y el backend en marcha.";
+      return "No se pudo conectar con el servidor. Intentá de nuevo en unos minutos.";
     case 500:
       return "Hubo un fallo interno al procesar la solicitud. Reintentá en unos segundos; si persiste, contactá soporte.";
     case 504:

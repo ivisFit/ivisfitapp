@@ -63,6 +63,27 @@ pnpm dev
 ```
 - Frontend: `http://localhost:3000`
 - Backend: `http://localhost:4000`
+- El frontend proxy reenvía `/api/*` al backend; en `apps/frontend-app/.env` debe estar `API_URL=http://localhost:4000`.
+- Si el login muestra problemas de conectividad, probá `GET http://localhost:3000/api/health` (debe responder `{ "status": "ok" }`).
+
+### Cuenta de prueba (alumna local)
+1. Configurá `MONGODB_URI` y variables de auth en `apps/backend-api/.env` (mismos valores que usa el backend).
+2. Creá o sincronizá la alumna de prueba:
+```bash
+pnpm --filter @ivisfit/backend-api seed:alumna-prueba
+```
+3. (Opcional) Cargar una rutina de 4 semanas para esa alumna:
+```bash
+pnpm --filter @ivisfit/backend-api seed:rutina-alumna-prueba
+```
+
+**Credenciales por defecto** (solo desarrollo):
+| Campo | Valor |
+|-------|--------|
+| Email | `alumna.prueba@ivisfit.com` |
+| Contraseña | `Prueba123!` (o la definida en `SEED_ALUMNA_PASSWORD`) |
+
+Usá el dominio **`@ivisfit.com`**, no `@msfit.com`. El login puede recordar credenciales viejas en el navegador.
 
 ---
 

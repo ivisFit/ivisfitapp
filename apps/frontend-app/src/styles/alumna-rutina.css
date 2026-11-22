@@ -550,6 +550,7 @@
 .alumna-rutina :is(button, a):focus-visible,
 .challenge-sheet :is(button, a):focus-visible,
 .routine-video :is(button, a):focus-visible,
+.exercise-playlist :is(button, a):focus-visible,
 .challenge-exercise-video :is(button, a):focus-visible,
 .weight-log__step-btn:focus-visible {
   outline: 2px solid var(--color-yellow);
@@ -855,6 +856,122 @@
     .challenge-exercise-video__frame {
     border-radius: 1rem;
   }
+}
+
+.exercise-playlist__panel {
+  gap: 0.65rem;
+}
+
+.exercise-playlist__counter {
+  margin: 0.3rem 0 0;
+  color: rgb(255 255 255 / 62%);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.exercise-playlist__frame {
+  flex: 0 1 auto;
+  min-height: min(42vh, 16rem);
+  max-height: min(48vh, 22rem);
+}
+
+.exercise-playlist__nav {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.exercise-playlist__nav-btn {
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  color: var(--rutina-yellow-soft, #ffd84d);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: rgb(253 201 21 / 8%);
+  border: 1px solid rgb(253 201 21 / 18%);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.exercise-playlist__nav-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.exercise-playlist__nav-btn--primary {
+  color: var(--rutina-black, #090708);
+  background: linear-gradient(135deg, var(--rutina-yellow, #e1aa43), #ffd84d);
+  border-color: transparent;
+}
+
+.exercise-playlist__tracks {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+
+.exercise-playlist__track {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 0.65rem;
+  cursor: pointer;
+}
+
+.exercise-playlist__track.is-active {
+  background: rgb(253 201 21 / 14%);
+  border-color: rgb(253 201 21 / 28%);
+}
+
+.exercise-playlist__track-index {
+  flex: 0 0 auto;
+  min-width: 1.4rem;
+  color: var(--rutina-yellow, #e1aa43);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.exercise-playlist__track-name {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.challenge-sheet__playlist-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.65rem;
+  margin-bottom: 0.65rem;
+  color: var(--rutina-yellow-soft, #ffd84d);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  background: rgb(253 201 21 / 10%);
+  border: 1px solid rgb(253 201 21 / 22%);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.challenge-sheet__playlist-btn:hover {
+  background: rgb(253 201 21 / 16%);
 }
 
 .rest-timer {
@@ -2526,6 +2643,47 @@
   gap: 0.35rem;
 }
 
+.rutina-builder__metric-reps-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+  width: 100%;
+}
+
+.rutina-builder__unidad-toggle {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 3%);
+}
+
+.rutina-builder__unidad-toggle-btn {
+  min-width: 2.35rem;
+  padding: 0.2rem 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.rutina-builder__unidad-toggle-btn.is-selected {
+  background: rgb(225 170 67 / 22%);
+  color: var(--color-text);
+}
+
+.rutina-builder__unidad-toggle-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .rutina-builder__exercise-metrics {
   grid-area: metrics;
   display: grid;
@@ -3152,6 +3310,14 @@
 
   .rutina-builder--alumna .rutina-builder__metric:nth-child(2) {
     grid-area: reps;
+  }
+
+  .rutina-builder--alumna .rutina-builder__metric--reps {
+    align-self: center;
+  }
+
+  .rutina-builder--alumna .rutina-builder__unidad-toggle {
+    flex-shrink: 0;
   }
 
   .rutina-builder--alumna .rutina-builder__metric:nth-child(3) {

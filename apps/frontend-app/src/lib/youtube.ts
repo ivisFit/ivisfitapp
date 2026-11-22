@@ -85,3 +85,45 @@ export function getYoutubeThumbnailUrl(videoUrl: string): string | null {
   if (!videoId) return null;
   return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
 }
+
+export type EjercicioVideoItem = {
+  id: string;
+  nombre: string;
+  videoUrl: string;
+  videoId: string;
+  embedUrl: string;
+  watchUrl: string;
+};
+
+export function filterEjerciciosConVideo(
+  ejercicios: Array<{ id: string; nombre: string; videoUrl: string }>,
+): EjercicioVideoItem[] {
+  const items: EjercicioVideoItem[] = [];
+
+  for (const ejercicio of ejercicios) {
+    const videoId = getYoutubeVideoId(ejercicio.videoUrl);
+    const embedUrl = getYoutubeEmbedUrl(ejercicio.videoUrl);
+    const watchUrl = getYoutubeWatchUrl(ejercicio.videoUrl);
+    if (!videoId || !embedUrl || !watchUrl) continue;
+
+    items.push({
+      id: ejercicio.id,
+      nombre: ejercicio.nombre,
+      videoUrl: ejercicio.videoUrl,
+      videoId,
+      embedUrl,
+      watchUrl,
+    });
+  }
+
+  return items;
+}
+
+export function findPlaylistIndexForExerciseId(
+  items: EjercicioVideoItem[],
+  exerciseId: string | undefined,
+): number {
+  if (!exerciseId) return 0;
+  const index = items.findIndex((item) => item.id === exerciseId);
+  return index >= 0 ? index : 0;
+}

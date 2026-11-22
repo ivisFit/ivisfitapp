@@ -1,6 +1,5 @@
 import "server-only";
 
-import { resolveAppRoleForEmail } from "@ivisfit/auth";
 import { connectDB } from "@ivisfit/database";
 import type { CmsConfig } from "@/lib/preview-cms/config/cms.types";
 import { cmsSharedConfig } from "@/config/cms.config.shared";
@@ -10,6 +9,9 @@ export const cmsConfig: CmsConfig = {
   auth: {
     async getSession() {
       const { auth } = await import("@ivisfit/auth");
+      const { resolveAppRoleForEmail } = await import(
+        "@ivisfit/auth/resolve-role"
+      );
       const { headers } = await import("next/headers");
       const session = await auth.api.getSession({
         headers: await headers(),

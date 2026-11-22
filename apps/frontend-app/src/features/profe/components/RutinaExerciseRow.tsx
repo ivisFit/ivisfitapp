@@ -21,11 +21,62 @@ import {
 
 const DESCANSO_OPTIONS = [30, 45, 60, 90, 120, 180];
 
-const PRESETS = [
+const PRESETS_REPS = [
   { label: "3×12", series: 3, repeticiones: 12 },
   { label: "4×10", series: 4, repeticiones: 10 },
   { label: "4×15", series: 4, repeticiones: 15 },
 ] as const;
+
+const PRESETS_SECONDS = [
+  { label: "3×30s", series: 3, repeticiones: 30 },
+  { label: "3×45s", series: 3, repeticiones: 45 },
+  { label: "4×60s", series: 4, repeticiones: 60 },
+] as const;
+
+function UnidadToggle({
+  unidad,
+  disabled,
+  onChange,
+}: {
+  unidad: UnidadEjercicio;
+  disabled?: boolean;
+  onChange: (next: UnidadEjercicio) => void;
+}) {
+  return (
+    <div
+      className="rutina-builder__unidad-toggle"
+      role="group"
+      aria-label="Unidad de ejecución"
+    >
+      <button
+        type="button"
+        className={
+          unidad === "repeticiones"
+            ? "rutina-builder__unidad-toggle-btn is-selected"
+            : "rutina-builder__unidad-toggle-btn"
+        }
+        aria-pressed={unidad === "repeticiones"}
+        disabled={disabled}
+        onClick={() => onChange("repeticiones")}
+      >
+        Reps
+      </button>
+      <button
+        type="button"
+        className={
+          unidad === "segundos"
+            ? "rutina-builder__unidad-toggle-btn is-selected"
+            : "rutina-builder__unidad-toggle-btn"
+        }
+        aria-pressed={unidad === "segundos"}
+        disabled={disabled}
+        onClick={() => onChange("segundos")}
+      >
+        Seg
+      </button>
+    </div>
+  );
+}
 
 type RutinaExerciseRowProps = {
   draft: EjercicioRutinaDraft;
@@ -196,8 +247,12 @@ export function RutinaExerciseRow({
           </button>
         )}
 
-        <div className="rutina-builder__exercise-presets" role="group" aria-label="Presets rápidos">
-          {PRESETS.map((preset) => (
+        <div
+          className="rutina-builder__exercise-presets"
+          role="group"
+          aria-label="Presets de repeticiones"
+        >
+          {PRESETS_REPS.map((preset) => (
             <button
               key={preset.label}
               type="button"
@@ -209,6 +264,30 @@ export function RutinaExerciseRow({
                   repeticiones: preset.repeticiones,
                   repeticionesPorSerie: undefined,
                   unidad: "repeticiones",
+                })
+              }
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+        <div
+          className="rutina-builder__exercise-presets"
+          role="group"
+          aria-label="Presets de segundos"
+        >
+          {PRESETS_SECONDS.map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              className="rutina-builder__exercise-preset"
+              disabled={disabled}
+              onClick={() =>
+                onUpdate({
+                  series: preset.series,
+                  repeticiones: preset.repeticiones,
+                  repeticionesPorSerie: undefined,
+                  unidad: "segundos",
                 })
               }
             >
@@ -303,7 +382,14 @@ export function RutinaExerciseRow({
         </label>
 
         <div className="rutina-builder__metric rutina-builder__metric--reps">
-          <span>{unidad === "segundos" ? "Seg" : "Reps"}</span>
+          <div className="rutina-builder__metric-reps-head">
+            <span>{unidad === "segundos" ? "Seg" : "Reps"}</span>
+            <UnidadToggle
+              unidad={unidad}
+              disabled={disabled}
+              onChange={updateUnidad}
+            />
+          </div>
           {perSetMode ? (
             <div
               className="rutina-builder__reps-por-serie"

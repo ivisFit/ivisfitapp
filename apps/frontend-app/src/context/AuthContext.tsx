@@ -61,22 +61,52 @@ async function loadUserWithAdmission(
   }
 }
 
+const ssrLoadingValue: AuthContextValue = {
+  user: null,
+  loading: true,
+  pending2fa: false,
+  login: async () => {
+    throw new Error("Auth aún no está listo");
+  },
+  send2faOtp: async () => {
+    throw new Error("Auth aún no está listo");
+  },
+  verify2fa: async () => {
+    throw new Error("Auth aún no está listo");
+  },
+  cancel2fa: () => undefined,
+  logout: async () => undefined,
+  refreshProfile: async () => undefined,
+};
+
+/** Evita useSession en SSR: better-auth/react falla con dispatcher null en el servidor. */
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const [clientReady, setClientReady] = useState(false);
+
+  useEffect(() => {
+    setClientReady(true);
+  }, []);
+
+  if (!clientReady) {
+    return (
+      <AuthContext.Provider value={ssrLoadingValue}>{children}</AuthContext.Provider>
+    );
+  }
+
+  return <AuthProviderClient>{children}</AuthProviderClient>;
+}
+
+function AuthProviderClient({ children }: { children: ReactNode }) {
   const {
     data: session,
     isPending,
     refetch,
     error: sessionError,
   } = authClient.useSession();
-  const [mounted, setMounted] = useState(false);
   const [pending2fa, setPending2fa] = useState(false);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [retryingSession, setRetryingSession] = useState(false);
   const [sessionRetried, setSessionRetried] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (!sessionError) {
@@ -107,8 +137,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const sessionUser = session?.user ?? null;
 
   useEffect(() => {
-    if (!mounted) return;
-
     if (pending2fa || !sessionUser) {
       if (!isPending) setCurrentUser(null);
       return;
@@ -126,7 +154,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       cancelled = true;
     };
   }, [
-    mounted,
     isPending,
     pending2fa,
     sessionUser?.id,
@@ -139,23 +166,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let needs2fa = false;
     const normalizedEmail = normalizeAuthEmail(email);
 
-    const result = await authClient.signIn.email(
-      { email: normalizedEmail, password },
-      {
-        onSuccess(context) {
-          if (
-            "twoFactorRedirect" in context.data &&
-            context.data.twoFactorRedirect
-          ) {
-            needs2fa = true;
-            setPending2fa(true);
-          }
+    let result: Awaited<ReturnType<typeof authClient.signIn.email>>;
+    try {
+      result = await authClient.signIn.email(
+        { email: normalizedEmail, password },
+        {
+          onSuccess(context) {
+            if (
+              "twoFactorRedirect" in context.data &&
+              context.data.twoFactorRedirect
+            ) {
+              needs2fa = true;
+              setPending2fa(true);
+            }
+          },
         },
-      },
-    );
+      );
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "No se pudo iniciar sesión";
+      throw new Error(
+        mapSignInErrorMessage(message, { email: normalizedEmail }),
+      );
+    }
 
     if (result.error) {
-      throw new Error(mapSignInErrorMessage(result.error.message));
+      throw new Error(
+        mapSignInErrorMessage(result.error.message, {
+          email: normalizedEmail,
+          status: result.error.status,
+          code:
+            typeof result.error === "object" &&
+            result.error !== null &&
+            "code" in result.error
+              ? String((result.error as { code?: unknown }).code ?? "")
+              : undefined,
+        }),
+      );
     }
 
     if (needs2fa) {
@@ -267,12 +314,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       user: currentUser,
       loading:
-        !mounted ||
         (isPending && !currentUser) ||
         retryingSession ||
         sessionErrorUnresolved ||
         needsProfileResolution,
-      pending2fa: mounted && pending2fa,
+      pending2fa,
       login,
       send2faOtp,
       verify2fa,
@@ -283,7 +329,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [
       currentUser,
       isPending,
-      mounted,
       retryingSession,
       sessionErrorUnresolved,
       pending2fa,

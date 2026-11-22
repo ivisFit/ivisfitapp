@@ -126,7 +126,7 @@ export function useRegisterForm() {
       setError(
         err instanceof Error
           ? err.message
-          : "No se pudo conectar con el servidor. ¿Está corriendo el backend?",
+          : "No se pudo conectar con el servidor. Intentá de nuevo en unos minutos.",
       );
     } finally {
       setSubmitting(false);

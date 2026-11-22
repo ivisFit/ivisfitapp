@@ -15,7 +15,7 @@ import { PwaInstallButton } from "@/components/pwa/PwaInstallButton";
 import { publicRoutes } from "@/routes/paths";
 import { resolveModoPlan } from "@/lib/modo-plan";
 import { prefetchPostLoginRoutes } from "@/lib/prefetch-app-routes";
-import { normalizeAuthEmail } from "@/lib/auth-errors";
+import { mapSignInErrorMessage, normalizeAuthEmail } from "@/lib/auth-errors";
 import {
   clearRememberedLogin,
   loadRememberedLogin,
@@ -38,6 +38,23 @@ export function LoginPage() {
   const [rememberMe, setRememberMe] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [apiUnreachable, setApiUnreachable] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    void fetch("/api/health", { cache: "no-store" })
+      .then((response) => {
+        if (!cancelled) setApiUnreachable(!response.ok);
+      })
+      .catch(() => {
+        if (!cancelled) setApiUnreachable(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const saved = loadRememberedLogin();
@@ -101,8 +118,10 @@ export function LoginPage() {
       handleLoginSuccess(result.user);
     } catch (err) {
       setSubmitting(false);
+      const message =
+        err instanceof Error ? err.message : "No se pudo iniciar sesión";
       setError(
-        err instanceof Error ? err.message : "No se pudo iniciar sesión",
+        mapSignInErrorMessage(message, { email: normalizeAuthEmail(email) }),
       );
     }
   }
@@ -141,14 +160,19 @@ export function LoginPage() {
           Inicia <em>sesión</em>
         </>
       }
-      subtitle="Acceso común para profe y alumna."
       footer={
         <Link href={publicRoutes.registro}>
-          Registrarme como alumna
+          Registrarme
         </Link>
       }
     >
       <form className="auth-form" onSubmit={handleSubmit}>
+        {apiUnreachable ? (
+          <p className="auth-hint auth-hint--warning" role="status">
+            No se pudo conectar con el servidor. Intentá de nuevo en unos
+            minutos.
+          </p>
+        ) : null}
         <Input
           label="Email"
           name="email"

@@ -5,7 +5,7 @@ interface AuthCardProps {
   title?: ReactNode;
   showBrand?: boolean;
   eyebrow?: string;
-  subtitle: string;
+  subtitle?: string;
   children: ReactNode;
   footer?: ReactNode;
   className?: string;
@@ -49,7 +49,7 @@ export const AuthCard = forwardRef<HTMLDivElement, AuthCardProps>(
             <h1 className="auth-card__title">{title}</h1>
           )
         ) : null}
-        <p className="auth-card__subtitle">{subtitle}</p>
+        {subtitle ? <p className="auth-card__subtitle">{subtitle}</p> : null}
         {children}
         {footer ? <div className="auth-card__footer">{footer}</div> : null}
       </div>

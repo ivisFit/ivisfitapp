@@ -17,10 +17,15 @@ import { useSaveLogPeso } from "@/features/alumna/hooks/useSaveLogPeso";
 import { VideoPlayIcon } from "@/components/icons/exercise-action-icons";
 import { YoutubePlayer } from "@/components/YoutubePlayer";
 import { DayIntroMedia } from "@/features/alumna/components/DayIntroMedia";
+import { ExerciseDayPlaylistModal } from "@/features/alumna/components/ExerciseDayPlaylistModal";
 import type { ChallengeDay, DayStoryStep } from "@/features/alumna/lib/rutina-day";
 import type { RutinaDetail, RutinaEjercicio } from "@/features/alumna/types/rutina";
 import { formatSeriesReps } from "@/lib/rutina-reps";
-import { getYoutubeEmbedUrl, getYoutubeWatchUrl } from "@/lib/youtube";
+import {
+  filterEjerciciosConVideo,
+  getYoutubeEmbedUrl,
+  getYoutubeWatchUrl,
+} from "@/lib/youtube";
 import {
   buildDayStorySequence,
   formatDescanso,
@@ -89,8 +94,11 @@ export function ChallengeDaySheet({
   const [selectedExercise, setSelectedExercise] = useState<RutinaEjercicio | null>(
     null,
   );
+  const [playlistOpen, setPlaylistOpen] = useState(false);
   const selectedExerciseRef = useRef(selectedExercise);
   selectedExerciseRef.current = selectedExercise;
+  const playlistOpenRef = useRef(playlistOpen);
+  playlistOpenRef.current = playlistOpen;
   const progressFromHook = useRutinaProgreso(
     rutinaId,
     rutina ?? null,
@@ -144,10 +152,16 @@ export function ChallengeDaySheet({
     (step): step is Extract<DayStoryStep, { kind: "dayOutro" | "weekOutro" }> =>
       step.kind === "dayOutro" || step.kind === "weekOutro",
   );
+  const playlistTracks = useMemo(
+    () => (day ? filterEjerciciosConVideo(day.ejercicios) : []),
+    [day],
+  );
+  const hasPlaylistVideos = playlistTracks.length > 0;
 
   useEffect(() => {
     if (!day) {
       setSelectedExercise(null);
+      setPlaylistOpen(false);
     }
   }, [day]);
 
@@ -174,6 +188,10 @@ export function ChallengeDaySheet({
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
+      if (playlistOpenRef.current) {
+        setPlaylistOpen(false);
+        return;
+      }
       if (selectedExerciseRef.current) {
         setSelectedExercise(null);
         return;
@@ -394,6 +412,19 @@ export function ChallengeDaySheet({
               </p>
             ) : null}
 
+            {!readOnlyPreview && hasPlaylistVideos ? (
+              <button
+                type="button"
+                className="challenge-sheet__playlist-btn"
+                onClick={() => {
+                  setSelectedExercise(null);
+                  setPlaylistOpen(true);
+                }}
+              >
+                Ver playlist del día
+              </button>
+            ) : null}
+
             {day.ejercicios.length > 0 ? (
               <ul className="challenge-sheet__exercises">
                 {day.ejercicios.map((ejercicio, index) => {
@@ -570,11 +601,20 @@ export function ChallengeDaySheet({
     </div>
   );
 
+  const playlistModal =
+    playlistOpen && day ? (
+      <ExerciseDayPlaylistModal
+        ejercicios={day.ejercicios}
+        onClose={() => setPlaylistOpen(false)}
+      />
+    ) : null;
+
   if (isContained) {
     return (
       <>
         {content}
         {exerciseVideoOverlay}
+        {playlistModal}
       </>
     );
   }
@@ -585,6 +625,7 @@ export function ChallengeDaySheet({
       {exerciseVideoOverlay && typeof document !== "undefined"
         ? createPortal(exerciseVideoOverlay, document.body)
         : null}
+      {playlistModal}
     </>
   );
 }
