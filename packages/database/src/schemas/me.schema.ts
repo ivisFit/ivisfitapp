@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { POLITICA_USO_IA_VERSION } from "../lib/politica-uso-ia";
 import { sexoSchema } from "./shared";
 
 const horaEntrenamientoSchema = z
@@ -25,6 +26,10 @@ export const updateMeProfileSchema = z.object({
   alturaCm: z.coerce.number().positive().optional(),
 });
 
+export const aceptarConsentimientoIaSchema = z.object({
+  version: z.literal(POLITICA_USO_IA_VERSION),
+});
+
 export const updateNotificacionesSchema = z.object({
   pushHabilitado: z.boolean().optional(),
   recordatoriosEntrenamiento: z.boolean().optional(),
@@ -39,4 +44,7 @@ export type CompletarOnboardingInput = z.infer<
 export type UpdateMeProfileInput = z.infer<typeof updateMeProfileSchema>;
 export type UpdateNotificacionesInput = z.infer<
   typeof updateNotificacionesSchema
+>;
+export type AceptarConsentimientoIaInput = z.infer<
+  typeof aceptarConsentimientoIaSchema
 >;

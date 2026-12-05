@@ -1,5 +1,6 @@
 "use client";
 
+import { UtensilsCrossed } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { AlumnaAlimentacionSkeleton } from "@/components/skeletons/AppSkeleton";
@@ -15,10 +16,13 @@ import { alumnaRoutes } from "@/routes/paths";
 
 function AlimentacionWaiting({ nombre }: { nombre?: string }) {
   return (
-    <section className="comida-espera">
+    <section className="comida-espera" aria-labelledby="comida-espera-title">
+      <span className="comida-espera__icon" aria-hidden>
+        <UtensilsCrossed size={26} strokeWidth={1.75} />
+      </span>
       <p className="comida-kicker">Menú</p>
-      <h1>Tu menú está en camino</h1>
-      <p>
+      <h1 id="comida-espera-title">Tu menú está en camino</h1>
+      <p className="comida-espera__text">
         Tu evaluación ya quedó registrada. Cuando tu profesora publique el plan,
         vas a ver el día acá, comida por comida.
       </p>

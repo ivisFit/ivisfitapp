@@ -24,6 +24,8 @@ type AuthUser = {
   comprobantePagoNombreArchivo?: string | null;
   comprobantePagoFormato?: string | null;
   comprobantePagoBytes?: string | null;
+  consentimientoIaVersion?: string | null;
+  consentimientoIaAt?: string | null;
 };
 
 export async function syncUsuarioAfterCreate(user: AuthUser) {
@@ -73,6 +75,16 @@ export async function syncUsuarioAfterCreate(user: AuthUser) {
         : {}),
       fechaRegistro: new Date(),
       tutorialesVistos: false,
+      ...(user.consentimientoIaVersion
+        ? {
+            consentimientoIa: {
+              version: user.consentimientoIaVersion,
+              aceptadoAt: user.consentimientoIaAt
+                ? new Date(user.consentimientoIaAt)
+                : new Date(),
+            },
+          }
+        : {}),
     },
     { upsert: true, new: true },
   );

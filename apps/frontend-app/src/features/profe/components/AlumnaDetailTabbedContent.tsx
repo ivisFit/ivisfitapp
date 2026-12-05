@@ -14,7 +14,6 @@ import {
 import { HealthChangesReview } from "@/features/profe/components/HealthChangesReview";
 import { AlumnaHistorialSection } from "@/features/profe/components/historial/AlumnaHistorialSection";
 import { AlumnaRutinaSection } from "@/features/profe/components/AlumnaRutinaSection";
-import { MensajesThread } from "@/features/shared/MensajesThread";
 import { useAlumnaUnsavedReporter } from "@/features/profe/context/AlumnaUnsavedChangesProvider";
 import type { PlanTemplate } from "@/features/profe/hooks/usePlanTemplates";
 import {
@@ -55,7 +54,6 @@ const ALUMNA_DETAIL_TABS: Array<{ id: AlumnaDetailTab; label: string }> = [
   { id: "seguimiento", label: "Seguimiento" },
   { id: "alimentacion", label: "Alimentación" },
   { id: "pliegues", label: "Pliegues" },
-  { id: "mensajes", label: "Mensajes" },
   { id: "historial", label: "Historial" },
 ];
 
@@ -192,17 +190,6 @@ export function AlumnaDetailTabbedContent({
               onAlumnaUpdated={onAlumnaUpdated ?? (() => {})}
               onPlieguesDirtyChange={(dirty) => reportSectionDirty("pliegues", dirty)}
             />
-          </div>
-        );
-      case "mensajes":
-        return (
-          <div
-            id="alumna-detail-panel-mensajes"
-            className="profe-tabbed-content__panel alumna-detail-tabbed__panel"
-            role="tabpanel"
-            aria-labelledby="alumna-detail-tab-mensajes"
-          >
-            <MensajesThread alumnaId={alumna.id} viewerRole="profe" />
           </div>
         );
       default:

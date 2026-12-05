@@ -155,6 +155,10 @@ export type UsuarioApiDoc = {
   soloAlimentacion?: boolean;
   tutorialesVistos?: boolean;
   onboardingCompletado?: boolean;
+  consentimientoIa?: {
+    version?: string;
+    aceptadoAt?: string;
+  };
   notificaciones?: NotificacionesApiDoc;
   gamificacion?: GamificacionApiDoc;
   healthChangesPending?: HealthChangesPendingApiDoc;

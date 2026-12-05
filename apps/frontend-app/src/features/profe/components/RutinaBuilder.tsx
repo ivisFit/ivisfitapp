@@ -17,6 +17,7 @@ import type { PlanTemplate } from "@/features/profe/hooks/usePlanTemplates";
 import { CopiarComidaADiasModal } from "@/features/profe/components/alimentacion-plan/CopiarComidaADiasModal";
 import { PlanContentPreviewLab } from "@/features/profe/components/PlanContentPreviewLab";
 import { RutinaDiaCard } from "@/features/profe/components/RutinaDiaCard";
+import { WeekVideoSourceField } from "@/features/profe/components/WeekVideoSourceField";
 import { RutinaSemanaTabs } from "@/features/profe/components/RutinaSemanaTabs";
 import {
   buildChallenge28FromEditorState,
@@ -1344,28 +1345,20 @@ export function RutinaBuilder({
           Videos de la semana {weekNumber}
         </p>
         <div className="rutina-builder__week-media-grid">
-          <Input
-            label="Video de presentación de la semana (URL)"
+          <WeekVideoSourceField
+            label="Video de presentación de la semana"
             name={`weekPresentationVideo-${weekNumber}`}
-            type="url"
-            placeholder="https://youtube.com/watch?v=..."
-            value={weekDraft.presentationVideoUrl}
-            onChange={(event) =>
-              updatePlanWeekByNumber(weekNumber, {
-                presentationVideoUrl: event.target.value,
-              })
+            urlValue={weekDraft.presentationVideoUrl}
+            onUrlChange={(presentationVideoUrl) =>
+              updatePlanWeekByNumber(weekNumber, { presentationVideoUrl })
             }
           />
-          <Input
-            label="Video de cierre de la semana (URL)"
+          <WeekVideoSourceField
+            label="Video de cierre de la semana"
             name={`weekFarewellVideo-${weekNumber}`}
-            type="url"
-            placeholder="https://youtu.be/..."
-            value={weekDraft.farewellVideoUrl}
-            onChange={(event) =>
-              updatePlanWeekByNumber(weekNumber, {
-                farewellVideoUrl: event.target.value,
-              })
+            urlValue={weekDraft.farewellVideoUrl}
+            onUrlChange={(farewellVideoUrl) =>
+              updatePlanWeekByNumber(weekNumber, { farewellVideoUrl })
             }
           />
         </div>

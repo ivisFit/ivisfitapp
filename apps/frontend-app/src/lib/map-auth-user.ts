@@ -44,6 +44,7 @@ export function mapAuthUser(
     soloAlimentacion: modoPlan === "alimentacion",
     tutorialesVistos: profile?.tutorialesVistos === true,
     onboardingCompletado: profile?.onboardingCompletado === true,
+    consentimientoIaVersion: profile?.consentimientoIa?.version ?? null,
     notificaciones: profile?.notificaciones,
     gamificacion: profile?.gamificacion,
   };

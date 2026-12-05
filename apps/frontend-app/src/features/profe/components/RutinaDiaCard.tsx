@@ -325,9 +325,13 @@ export function RutinaDiaCard({
                 ejercicios={ejercicios}
                 canRemove={dia.drafts.length > 1}
                 canDrag={dia.drafts.length > 1}
+                canMoveUp={index > 0}
+                canMoveDown={index < dia.drafts.length - 1}
                 disabled={exercisesDisabled}
                 onUpdate={(patch) => onUpdateDraft(draft.localId, patch)}
                 onRemove={() => onRemoveDraft(draft.localId)}
+                onMoveUp={() => onReorderDrafts(index, index - 1)}
+                onMoveDown={() => onReorderDrafts(index, index + 1)}
               />
             ))}
           </SortableContext>

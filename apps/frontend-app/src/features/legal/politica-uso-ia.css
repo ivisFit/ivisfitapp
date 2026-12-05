@@ -1,0 +1,91 @@
+.politica-ia {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgb(225 170 67 / 16%), transparent 55%),
+    var(--color-black, #0f0f0f);
+  color: var(--color-text, #f5f5f5);
+}
+
+.politica-ia__article {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.politica-ia__kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold, #e1aa43);
+}
+
+.politica-ia__article h1 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-heading, #fdc915);
+}
+
+.politica-ia__meta {
+  margin: 0 0 1.5rem;
+  color: rgb(255 255 255 / 62%);
+  font-size: 0.92rem;
+}
+
+.politica-ia__article p,
+.politica-ia__article li {
+  color: rgb(255 255 255 / 82%);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.politica-ia__article a:not(.politica-ia__download) {
+  color: var(--color-gold, #e1aa43);
+}
+
+.politica-ia__article h2 {
+  margin: 1.8rem 0 0.6rem;
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.politica-ia__article ul {
+  margin: 0.4rem 0 0.8rem;
+  padding-left: 1.2rem;
+}
+
+.politica-ia__article li + li {
+  margin-top: 0.35rem;
+}
+
+.politica-ia__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.politica-ia__download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: var(--color-yellow, #fdc915);
+  color: #14120c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.politica-ia__download:hover {
+  background: var(--color-yellow-hover, #ffd84d);
+}
+
+.politica-ia-aceptar-form {
+  display: grid;
+  gap: 1rem;
+}

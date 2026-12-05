@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Clock, Lock } from "lucide-react";
 import { CheckinAlimentacionCard } from "@/features/alumna/components/alimentacion/CheckinAlimentacionCard";
+import { AlimentacionIaSugerencias } from "@/features/alumna/components/alimentacion/AlimentacionIaSugerencias";
 import {
   ComidaLeaders,
   ComidaNotas,
@@ -246,7 +247,7 @@ export function ProximaComida({
   }
 
   return (
-    <div className="comida-hoy">
+    <div className={`comida-hoy${cta ? " comida-hoy--cta" : ""}`}>
       <header className="comida-hoy__top">
         <MenuRing done={done.length} total={total} />
         <div className="comida-hoy__titles">
@@ -387,28 +388,31 @@ export function ProximaComida({
               </p>
             ) : (
               <>
-                {comida.macrosComida ? <PlatoMacros macros={comida.macrosComida} /> : null}
                 <ComidaLeaders comida={comida} />
+                {comida.macrosComida ? <PlatoMacros macros={comida.macrosComida} /> : null}
                 <ComidaNotas comida={comida} />
+                {!preview && comida.ingredientes.length > 0 ? (
+                  <AlimentacionIaSugerencias comida={comida} />
+                ) : null}
               </>
             )}
           </>
         ) : null}
-
-        {cta ? (
-          <div className="comida-plato__footer">
-            <button
-              type="button"
-              className={`comida-plato__cta${cta.ghost ? " comida-plato__cta--ghost" : ""}`}
-              disabled={cta.disabled}
-              aria-describedby={cta.disabled ? "comida-plato-status" : undefined}
-              onClick={cta.onClick}
-            >
-              {cta.label}
-            </button>
-          </div>
-        ) : null}
       </article>
+
+      {cta ? (
+        <div className="comida-hoy__cta comida-plato__footer">
+          <button
+            type="button"
+            className={`comida-plato__cta${cta.ghost ? " comida-plato__cta--ghost" : ""}`}
+            disabled={cta.disabled}
+            aria-describedby={cta.disabled ? "comida-plato-status" : undefined}
+            onClick={cta.onClick}
+          >
+            {cta.label}
+          </button>
+        </div>
+      ) : null}
       </div>
     </div>
   );

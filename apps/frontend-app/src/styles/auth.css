@@ -484,6 +484,16 @@
   accent-color: var(--color-yellow);
 }
 
+.auth-checkbox.politica-ia-aceptar {
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+.auth-checkbox.politica-ia-aceptar input {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
 .payment-options {
   display: grid;
   gap: 0.75rem;

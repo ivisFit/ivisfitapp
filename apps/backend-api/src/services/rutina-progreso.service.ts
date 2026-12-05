@@ -54,6 +54,9 @@ export const rutinaProgresoService = {
       diaCompletado: data.diaCompletado,
       diaOmitido: data.diaOmitido ?? false,
     };
+    if (data.ejercicioReemplazos !== undefined) {
+      setPayload.ejercicioReemplazos = data.ejercicioReemplazos;
+    }
 
     const markingRealComplete = data.diaCompletado && !data.diaOmitido;
     const wasOmitted = existing?.diaOmitido === true;

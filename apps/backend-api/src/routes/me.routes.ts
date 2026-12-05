@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  aceptarConsentimientoIaSchema,
   completarOnboardingSchema,
   healthChangesRequestSchema,
   updateMeProfileSchema,
@@ -17,6 +18,12 @@ meRouter.patch(
   "/",
   validateBody(updateMeProfileSchema),
   asyncHandler(meController.updatePerfil),
+);
+
+meRouter.post(
+  "/consentimiento-ia",
+  validateBody(aceptarConsentimientoIaSchema),
+  asyncHandler(meController.aceptarConsentimientoIa),
 );
 
 meRouter.post(

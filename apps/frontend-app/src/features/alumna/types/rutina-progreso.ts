@@ -5,6 +5,7 @@ export type RutinaProgresoRecord = {
   numeroSemana: number;
   nombreDia: string;
   ejerciciosCompletados: string[];
+  ejercicioReemplazos?: Record<string, string>;
   diaCompletado: boolean;
   diaOmitido: boolean;
   fechaCompletado?: string;
@@ -17,6 +18,7 @@ export type UpsertRutinaProgresoPayload = {
   numeroSemana: number;
   nombreDia: string;
   ejerciciosCompletados: string[];
+  ejercicioReemplazos?: Record<string, string>;
   diaCompletado: boolean;
   diaOmitido?: boolean;
 };
@@ -29,6 +31,7 @@ export type RutinaProgresoApiDoc = {
   numeroSemana: number;
   nombreDia: string;
   ejerciciosCompletados?: string[];
+  ejercicioReemplazos?: Record<string, string>;
   diaCompletado?: boolean;
   diaOmitido?: boolean;
   fechaCompletado?: string;
@@ -45,6 +48,7 @@ export function mapRutinaProgresoRecord(
     numeroSemana: doc.numeroSemana,
     nombreDia: doc.nombreDia,
     ejerciciosCompletados: doc.ejerciciosCompletados ?? [],
+    ejercicioReemplazos: doc.ejercicioReemplazos ?? undefined,
     diaCompletado: doc.diaCompletado ?? false,
     diaOmitido: doc.diaOmitido ?? false,
     fechaCompletado: doc.fechaCompletado,

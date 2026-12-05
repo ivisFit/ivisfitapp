@@ -1116,7 +1116,6 @@ export function PlanNutricionalBuilder({
         </summary>
         <div className="plan-nutricional-builder__copiloto-body">
           <NutricionChatPanel
-            rol="profe"
             alumnaId={alumnaId}
             planId={planId}
             title="Copiloto nutricional"

@@ -250,6 +250,13 @@ export function ChatbotPanel({ open, openKey, onClose }: ChatbotPanelProps) {
             ) : null}
           </div>
         ) : null}
+
+        <p className="chatbot-panel__legal">
+          Al usar este chat se envía la conversación a la inteligencia artificial.{" "}
+          <a href={publicRoutes.politicaUsoIa} target="_blank" rel="noopener noreferrer">
+            Política de uso de IA
+          </a>
+        </p>
       </section>
     </div>
   );

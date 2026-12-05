@@ -76,9 +76,18 @@ export function coalesceProgressWrite(
     ? [...new Set([...baseIds, ...next.ejerciciosCompletados])]
     : mergeExerciseCompletionIds(baseIds, next.ejerciciosCompletados);
 
+  const ejercicioReemplazos = {
+    ...(server?.ejercicioReemplazos ?? {}),
+    ...(previous?.ejercicioReemplazos ?? {}),
+    ...(next.ejercicioReemplazos ?? {}),
+  };
+
   return {
     ...next,
     ejerciciosCompletados,
+    ...(Object.keys(ejercicioReemplazos).length > 0
+      ? { ejercicioReemplazos }
+      : {}),
     diaCompletado: keepCompleted,
     diaOmitido: keepCompleted ? false : Boolean(next.diaOmitido ?? previous?.diaOmitido),
   };
@@ -95,6 +104,7 @@ function optimisticProgresoRecord(
     numeroSemana: payload.numeroSemana,
     nombreDia: payload.nombreDia,
     ejerciciosCompletados: payload.ejerciciosCompletados,
+    ejercicioReemplazos: payload.ejercicioReemplazos,
     diaCompletado: payload.diaCompletado,
     diaOmitido: payload.diaOmitido ?? false,
     ...(existing?.fechaCompletado

@@ -1,0 +1,915 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 7213
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.078 g
+51.0236220472441033 790.8663779527558972 Td
+(IVIIS FIT) Tj
+ET
+BT
+/F2 16 Tf
+18.3999999999999986 TL
+0.078 g
+51.0236220472441033 773.8585039370078675 Td
+(Política de uso de inteligencia artificial) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.078 g
+51.0236220472441033 754.0159842519684616 Td
+(Uruguay · Versión 2026-11-26 · 26 de noviembre de 2026) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 731.3388188976377933 Td
+(Esta política explica cómo IVIIS FIT usa inteligencia artificial en el sitio web y en la aplicación. Describe) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 717.1655905511811397 Td
+(qué funciones la usan, qué datos se envían y qué podés pedir.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 698.7403937007873083 Td
+(No es un dictamen de un abogado. Antes de tratarla como texto definitivo hay que completar los datos) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 684.5671653543306547 Td
+(marcados como [COMPLETAR] y conviene que la revise un profesional en Uruguay.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 666.1419685039369369 Td
+(Versión 2026-11-26. Publicada el 26 de noviembre de 2026.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 636.3781889763779418 Td
+(1. Alcance) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 619.3703149606299121 Td
+(Aplica a quienes visitan www.ivisfit.com, a las alumnas con cuenta y a la profesional que arma los planes) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 605.1970866141732586 Td
+(dentro de la app.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 586.7718897637794271 Td
+(La inteligencia artificial propone textos y borradores. No reemplaza el criterio de Ivis ni una consulta) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 572.5986614173227736 Td
+(médica, nutricional o de salud mental.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 548.5041732283464171 Td
+(2. Quién es responsable) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 531.4962992125983874 Td
+(El responsable del tratamiento es IVIIS FIT, en Uruguay.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 513.0711023622046696 Td
+(- RUT: [COMPLETAR]) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 498.8978740157479592 Td
+(- Domicilio: [COMPLETAR]) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 484.7246456692913057 Td
+(- Correo para privacidad y para ejercer derechos: [COMPLETAR]) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 470.5514173228345953 Td
+(- Sitio: www.ivisfit.com) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 446.4569291338582389 Td
+(3. Para qué usamos inteligencia artificial) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 429.4490551181101523 Td
+(Hoy la app usa la API de Gemini, de Google, en cuatro lugares:) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 411.0238582677164914 Td
+(- Asistente de la alumna, en la ruta /asistente. Responde dudas de entrenamiento, alimentación,) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 396.850629921259781 Td
+(motivación y progreso, con el contexto de esa cuenta.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 382.6774015748030706 Td
+(- Coach de progreso. Redacta un mensaje corto a partir de un hecho de la app, por ejemplo una racha,) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 368.5041732283464171 Td
+(días sin entrenar, un récord de carga o un check-in de alimentación. Se evalúa al abrir la rutina o el) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 354.3309448818897067 Td
+(asistente.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 340.1577165354329964 Td
+(- Planes nutricionales. Arma un borrador para la profesional: comidas, una semana o un resumen de la) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 325.9844881889763428 Td
+(evaluación. La alumna ve el plan cuando la profesional lo publica.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 311.8112598425195756 Td
+(- Chatbot de la web. Conversa con quien visita el sitio para entender qué busca y dejar un contacto. Esa) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+56.6929133858267775 297.6380314960629221 Td
+(conversación se guarda para el seguimiento comercial.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 273.5435433070865656 Td
+(4. Qué datos se envían) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 256.5356692913385359 Td
+(Al asistente se le puede enviar el nombre, el objetivo, alergias o restricciones, un resumen de la rutina y) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 242.3624409448817687 Td
+(de los ejercicios, el cumplimiento, los logros, un resumen del plan de alimentación, el peso y los últimos 8) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 228.1892125984251152 Td
+(mensajes de la conversación de ese día.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 209.7640157480313974 Td
+(Al coach se le envía un hecho concreto de la actividad en la app, no la historia clínica.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 191.3388188976376796 Td
+(Para un borrador nutricional se puede enviar la evaluación: edad, sexo, estatura, peso actual y objetivo,) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 177.1655905511810261 Td
+(nivel de actividad, ocupación, objetivo, preferencias, restricciones, alergias, alimentos favoritos o evitados,) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 162.9923622047243725 Td
+(horarios, cantidad de comidas y tiempo para cocinar, junto con el catálogo de alimentos. El resumen para) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 148.8191338582676053 Td
+(la profesional también puede incluir composición corporal si hay una medición cargada.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 130.3939370078738875 Td
+(Al chatbot de la web se le envían las respuestas de la conversación y los datos que la persona va) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 116.220708661417234 Td
+(dejando, como el nombre o el contacto.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 92.1262204724408775 Td
+(5. Qué datos no se envían al modelo) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 75.1183464566928478 Td
+(No se envían al modelo las fotos de progreso, las fotos de pliegues o circunferencias, ni el comprobante) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.431 g
+51.0236220472441033 28.3466929133857093 Td
+(IVIIS FIT · Política de uso de IA · 2026-11-26 · 1/3) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
+>>
+endobj
+6 0 obj
+<<
+/Length 7155
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 790.8663779527558972 Td
+(de pago.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 772.4411811023621794 Td
+(IVIIS FIT no usa esas conversaciones para entrenar un modelo propio.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 748.346692913385823 Td
+(6. Qué no hace la inteligencia artificial) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 731.3388188976377933 Td
+(Las respuestas pueden ser incorrectas, incompletas o poco adecuadas para tu caso. Hay que leerlas con) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 717.1655905511811397 Td
+(criterio.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 698.7403937007873083 Td
+(El asistente no diagnostica lesiones, temas médicos, embarazo, trastornos alimentarios, depresión ni) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 684.5671653543306547 Td
+(ansiedad. Si el mensaje menciona dolor, una lesión, embarazo, un trastorno alimentario o un malestar) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 670.3939370078740012 Td
+(emocional importante, la app no da un consejo de salud: indica escribirle a Ivis por WhatsApp.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 651.9687401574802834 Td
+(El plan de alimentación que arma la IA es un borrador para la profesional. Hay que revisarlo antes de) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 637.7955118110235162 Td
+(publicarlo y antes de seguirlo.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 619.3703149606299121 Td
+(El mensaje del coach es un acompañamiento a partir de la actividad en la app. No es una evaluación) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 605.1970866141732586 Td
+(clínica.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 581.1025984251967884 Td
+(7. Proveedor y transferencia) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 564.0947244094487587 Td
+(Estas funciones usan la API de Gemini, de Google. El modelo configurado por defecto es gemini-2.0-flash.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 549.9214960629921052 Td
+(Ese identificador puede cambiar si se actualiza la configuración del servidor.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 531.4962992125983874 Td
+(El texto de la consulta y el contexto descrito arriba se envían a Google para generar la respuesta. Eso es) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 517.3230708661417339 Td
+(una transferencia de datos fuera de Uruguay.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 498.8978740157479592 Td
+(IVIIS FIT no afirma que Google deje de usar esos textos para entrenar sus modelos. Eso depende de las) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 484.7246456692913057 Td
+(condiciones de la API y de la configuración de la cuenta de Google. Quien opera IVIIS FIT tiene que) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 470.5514173228345953 Td
+(confirmarlo en esa cuenta.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 452.1262204724408775 Td
+(La base para enviar datos de salud y para esta transferencia es el consentimiento expreso, en el marco) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 437.952992125984224 Td
+(de la Ley N.º 18.331 de Protección de Datos Personales y su decreto reglamentario.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 413.8585039370078107 Td
+(8. Conservación) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 396.850629921259781 Td
+(Los mensajes del asistente de la app se borran cada día a las 00:00, hora de Montevideo. Hasta ese) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 382.6774015748030706 Td
+(horario, los últimos mensajes pueden volver a enviarse a la IA para dar contexto a la respuesta.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 364.2522047244094097 Td
+(La evaluación nutricional, el plan publicado y los datos de la cuenta se guardan en la base de IVIIS FIT) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 350.0789763779526993 Td
+(aunque se borre el chat. El chatbot de la web guarda la conversación y los datos del contacto para el) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 335.9057480314959889 Td
+(seguimiento comercial.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 311.8112598425195756 Td
+(9. Aceptación y retiro) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 294.8033858267715459 Td
+(Al registrarte tenés que aceptar esta política. Si ya tenías cuenta, la app te la pide antes de usar el) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 280.6301574803148924 Td
+(asistente.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 262.2049606299211746 Td
+(Sin esa aceptación, IVIIS FIT no envía los datos de esa alumna a la IA: ni el asistente, ni el coach de) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 248.0317322834645211 Td
+(progreso, ni los borradores nutricionales.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 229.6065354330708033 Td
+(Podés retirar el consentimiento escribiendo a [COMPLETAR]. A partir de ese retiro se cortan las funciones) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 215.4333070866141497 Td
+(de IA que usan tus datos. El retiro no borra por sí solo la cuenta ni un plan que ya estaba publicado.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 191.3388188976376796 Td
+(10. Tus derechos) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 174.3309448818896499 Td
+(Podés pedir acceso, rectificación y supresión de tus datos, y retirar el consentimiento, escribiendo a) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 160.1577165354329964 Td
+([COMPLETAR]. También podés reclamar ante la Unidad Reguladora y de Control de Datos Personales de) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 145.9844881889763428 Td
+(Uruguay.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 121.8899999999998727 Td
+(11. Edad) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 104.882125984251843 Td
+(El servicio está pensado para personas mayores de 18 años. Si participa una persona menor de edad,) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 90.7088976377951894 Td
+(quien ejerza su representación tiene que aceptar esta política.) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.431 g
+51.0236220472441033 28.3466929133857093 Td
+(IVIIS FIT · Política de uso de IA · 2026-11-26 · 2/3) Tj
+ET
+endstream
+endobj
+7 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 8 0 R
+>>
+endobj
+8 0 obj
+<<
+/Length 734
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 785.1970866141732586 Td
+(12. Cambios) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 768.1892125984252289 Td
+(Si esta política cambia de versión, se vuelve a pedir la aceptación. La versión vigente es 2026-11-26.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.078 g
+51.0236220472441033 744.0947244094487587 Td
+(13. Contacto) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.078 g
+51.0236220472441033 727.086850393700729 Td
+(Para preguntas sobre esta política: [COMPLETAR].) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.431 g
+51.0236220472441033 28.3466929133857093 Td
+(IVIIS FIT · Política de uso de IA · 2026-11-26 · 3/3) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R 7 0 R ]
+/Count 3
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+19 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+20 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+21 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+22 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 9 0 R
+/F2 10 0 R
+/F3 11 0 R
+/F4 12 0 R
+/F5 13 0 R
+/F6 14 0 R
+/F7 15 0 R
+/F8 16 0 R
+/F9 17 0 R
+/F10 18 0 R
+/F11 19 0 R
+/F12 20 0 R
+/F13 21 0 R
+/F14 22 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+23 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261126233928-03'00')
+>>
+endobj
+24 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000015683 00000 n 
+0000017516 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000007417 00000 n 
+0000007554 00000 n 
+0000014761 00000 n 
+0000014898 00000 n 
+0000015752 00000 n 
+0000015877 00000 n 
+0000016008 00000 n 
+0000016142 00000 n 
+0000016280 00000 n 
+0000016404 00000 n 
+0000016533 00000 n 
+0000016665 00000 n 
+0000016801 00000 n 
+0000016929 00000 n 
+0000017056 00000 n 
+0000017185 00000 n 
+0000017318 00000 n 
+0000017420 00000 n 
+0000017768 00000 n 
+0000017854 00000 n 
+trailer
+<<
+/Size 25
+/Root 24 0 R
+/Info 23 0 R
+/ID [ <F3604C7BAB1873A1F3FF84D93996DC79> <F3604C7BAB1873A1F3FF84D93996DC79> ]
+>>
+startxref
+17958
+%%EOF

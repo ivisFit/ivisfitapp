@@ -5,11 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components";
 import { apiFetch } from "@/lib/api";
 import type { NutricionChatResponse } from "@/features/alumna/types/plan-nutricional";
-import { useAppAssistantContext } from "@/features/alumna/components/assistant/AppAssistantProvider";
-import { SustitucionAlimentoFlow } from "@/features/alumna/components/alimentacion/SustitucionAlimentoFlow";
-
 type NutricionChatPanelProps = {
-  rol: "alumna" | "profe";
   alumnaId?: string;
   planId?: string;
   title: string;
@@ -22,29 +18,14 @@ type ChatMessage = {
 };
 
 export function NutricionChatPanel({
-  rol,
   alumnaId,
   planId,
   title,
 }: NutricionChatPanelProps) {
-  const assistant = useAppAssistantContext();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  if (rol === "alumna") {
-    return (
-      <section className="nutricion-chat-panel">
-        <SustitucionAlimentoFlow
-          title="Asistente nutricional"
-          description="Pedí alternativas concretas si necesitás cambiar un alimento de tu plan."
-          onOpenAssistant={() => assistant?.openAssistant()}
-          assistantButtonLabel="Consultar otra cosa en el asistente"
-        />
-      </section>
-    );
-  }
 
   async function handleSend(event: React.FormEvent) {
     event.preventDefault();
@@ -69,7 +50,7 @@ export function NutricionChatPanel({
           method: "POST",
           body: JSON.stringify({
             mensaje,
-            rol,
+            rol: "profe",
             alumnaId,
             planId,
           }),

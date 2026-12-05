@@ -3,6 +3,11 @@ export { connectDB, getSharedDb, getSharedMongoClient, isDbConnected, normalizeM
 export { Usuario, type UsuarioDocument } from "./models/usuario.model";
 export { Ejercicio, type EjercicioDocument } from "./models/ejercicio.model";
 export { Tutorial, type TutorialDocument } from "./models/tutorial.model";
+export { VideoSemana, type VideoSemanaDocument } from "./models/video-semana.model";
+export {
+  PlaylistEjercicio,
+  type PlaylistEjercicioDocument,
+} from "./models/playlist-ejercicio.model";
 export { Reunion, type ReunionDocument } from "./models/reunion.model";
 export {
   PlanTemplate,
@@ -153,10 +158,14 @@ export {
   completarOnboardingSchema,
   updateMeProfileSchema,
   updateNotificacionesSchema,
+  aceptarConsentimientoIaSchema,
   type CompletarOnboardingInput,
   type UpdateMeProfileInput,
   type UpdateNotificacionesInput,
+  type AceptarConsentimientoIaInput,
 } from "./schemas/me.schema";
+
+export { POLITICA_USO_IA_VERSION } from "./lib/politica-uso-ia";
 
 export {
   createEjercicioSchema,
@@ -173,6 +182,23 @@ export {
   type UpdateTutorialInput,
   type ReorderTutorialesInput,
 } from "./schemas/tutorial.schema";
+
+export {
+  createVideoSemanaSchema,
+  updateVideoSemanaSchema,
+  type CreateVideoSemanaInput,
+  type UpdateVideoSemanaInput,
+} from "./schemas/video-semana.schema";
+
+export {
+  createPlaylistEjercicioSchema,
+  updatePlaylistEjercicioSchema,
+  reorderPlaylistsEjercicioSchema,
+  setPlaylistEjerciciosSchema,
+  type CreatePlaylistEjercicioInput,
+  type UpdatePlaylistEjercicioInput,
+  type SetPlaylistEjerciciosInput,
+} from "./schemas/playlist-ejercicio.schema";
 
 export {
   createReunionSchema,
@@ -241,6 +267,8 @@ export {
   validarPlanNutricionalSchema,
   estructuraComidaSchema,
   nutricionChatSchema,
+  sustitucionAlimentoAlumnaSchema,
+  ideasMenuAlumnaSchema,
   planNutricionalEstadoSchema,
   macrosObjetivoSchema,
   comidaPlanSchema,

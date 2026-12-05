@@ -150,6 +150,22 @@ export const nutricionChatSchema = z.object({
   rol: z.enum(["alumna", "profe"]).default("alumna"),
 });
 
+export const sustitucionAlimentoAlumnaSchema = z.object({
+  alimento: z.string().trim().min(1).max(200),
+  gramos: z.number().positive().max(5000),
+});
+
+export const ingredienteIdeasMenuSchema = z.object({
+  nombre: z.string().trim().min(1),
+  cantidad: z.number().positive(),
+  unidad: alimentoUnidadSchema,
+});
+
+export const ideasMenuAlumnaSchema = z.object({
+  comidaNombre: z.string().trim().min(1),
+  ingredientes: z.array(ingredienteIdeasMenuSchema).min(1),
+});
+
 export type PlanNutricionalEstado = z.infer<typeof planNutricionalEstadoSchema>;
 export type IngredientePlan = z.infer<typeof ingredientePlanSchema>;
 export type ComidaPlan = z.infer<typeof comidaPlanSchema>;

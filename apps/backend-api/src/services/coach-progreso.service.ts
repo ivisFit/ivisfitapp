@@ -10,6 +10,7 @@ import {
   Usuario,
   resolveModoPlan,
 } from "@ivisfit/database";
+import { alumnaAceptoPoliticaIa } from "../lib/consentimiento-ia.js";
 import { coachGeminiService, type CoachPerfilTono } from "./coach-gemini.service.js";
 
 const COOLDOWN_HORAS = 20;
@@ -143,7 +144,7 @@ async function detectarSenalesRutina(alumnaId: string): Promise<Senal[]> {
         prioridad: 4,
         hecho: `Esta semana la alumna completó ${completadosSemana} de ${diasPorSemana} días programados de entrenamiento (${pct}%).`,
         fallback: `Esta semana completaste ${completadosSemana} de ${diasPorSemana} días. ¿Qué te frenó? Contame y vemos cómo ajustar.`,
-        accionSugerida: "Contale a tu asistente qué se te dificultó esta semana.",
+        accionSugerida: "Revisá tu rutina y anotá qué se te dificultó esta semana.",
         perfil: "organizacion",
       });
     } else if (pct >= 100) {
@@ -203,7 +204,7 @@ async function detectarSenalesMedicion(alumnaId: string): Promise<Senal[]> {
         hecho: `El peso corporal de la alumna se mantuvo estable (variación de ${spread.toFixed(1)} kg) en sus últimas ${recientes.length} mediciones, a lo largo de ${diasEntreMediciones} días.`,
         fallback:
           "Tu peso se mantuvo estable en las últimas semanas. Puede ser normal, ¿querés que revisemos las porciones juntas?",
-        accionSugerida: "Revisá tu plan de alimentación o consultale a tu asistente.",
+        accionSugerida: "Revisá tu plan de alimentación.",
         perfil: "recordatorio",
       });
     }
@@ -338,7 +339,7 @@ async function detectarSenalesAlimentacion(alumnaId: string): Promise<Senal[]> {
           : `En los últimos 7 días la alumna marcó "no pude" en ${noPude} de ${checkins.length} check-ins de alimentación.`,
       fallback:
         "Veo que la alimentación te está costando registrar o cumplir. ¿Querés que te ayude a simplificar el día a día?",
-      accionSugerida: "Hacé el check-in de hoy en Alimentación o pedile ideas al asistente.",
+      accionSugerida: "Hacé el check-in de hoy en Alimentación o pedí ideas con las cantidades de tu plan.",
       perfil: "organizacion",
     });
   }
@@ -364,6 +365,8 @@ function perfilParaTipo(tipo: CoachInsightTipo): CoachPerfilTono {
 
 export const coachProgresoService = {
   async evaluar(alumnaId: string) {
+    if (!(await alumnaAceptoPoliticaIa(alumnaId))) return null;
+
     const ultimoInsight = await CoachInsight.findOne({ alumnaId }).sort({ createdAt: -1 });
     if (ultimoInsight?.createdAt) {
       const horasDesdeUltimo =

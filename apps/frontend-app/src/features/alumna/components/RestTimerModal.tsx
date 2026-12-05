@@ -7,6 +7,10 @@ type RestTimerModalProps = {
   ejercicioNombre: string;
   descansoSegundos: number;
   onClose: () => void;
+  variant?: "rest" | "work";
+  contextLabel?: string;
+  hasNextSerie?: boolean;
+  onNextSerie?: () => void;
 };
 
 const RING_RADIUS = 88;
@@ -16,7 +20,14 @@ export function RestTimerModal({
   ejercicioNombre,
   descansoSegundos,
   onClose,
+  variant = "rest",
+  contextLabel,
+  hasNextSerie = false,
+  onNextSerie,
 }: RestTimerModalProps) {
+  const isWork = variant === "work";
+  const heading = isWork ? "Tiempo de ejecución" : "Descanso entre series";
+  const finishedMessage = isWork ? "¡Serie terminada!" : "¡Descanso terminado!";
   const [secondsLeft, setSecondsLeft] = useState(descansoSegundos);
   const [isRunning, setIsRunning] = useState(true);
   const [isFinished, setIsFinished] = useState(false);
@@ -81,7 +92,10 @@ export function RestTimerModal({
       <article className="rest-timer__panel">
         <div className="rest-timer__header">
           <div>
-            <span>Descanso entre series</span>
+            <span>{heading}</span>
+            {contextLabel ? (
+              <span className="rest-timer__context">{contextLabel}</span>
+            ) : null}
             <h3 id="rest-timer-title">{ejercicioNombre}</h3>
           </div>
           <button type="button" onClick={onClose}>
@@ -112,7 +126,7 @@ export function RestTimerModal({
           </svg>
           <div className="rest-timer__time">
             {isFinished ? (
-              <span className="rest-timer__finished">¡Descanso terminado!</span>
+              <span className="rest-timer__finished">{finishedMessage}</span>
             ) : (
               <time dateTime={`PT${secondsLeft}S`}>
                 {formatTimerSeconds(secondsLeft)}
@@ -122,8 +136,25 @@ export function RestTimerModal({
         </div>
 
         <div className="rest-timer__controls">
+          {isFinished && isWork && hasNextSerie ? (
+            <button
+              type="button"
+              className="rest-timer__primary"
+              onClick={() => onNextSerie?.()}
+            >
+              Siguiente serie
+            </button>
+          ) : null}
           {isFinished ? (
-            <button type="button" className="rest-timer__primary" onClick={resetTimer}>
+            <button
+              type="button"
+              className={
+                isWork && hasNextSerie
+                  ? "rest-timer__secondary"
+                  : "rest-timer__primary"
+              }
+              onClick={resetTimer}
+            >
               Reiniciar
             </button>
           ) : isRunning ? (

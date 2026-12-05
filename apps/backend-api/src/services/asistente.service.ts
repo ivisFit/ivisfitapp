@@ -35,6 +35,7 @@ import {
   responseIncludesAlternativas,
   toSugerenciasCatalogo,
 } from "../lib/sustitucion-alimento.js";
+import { assertConsentimientoIa } from "../lib/consentimiento-ia.js";
 import { isGeminiConfigured } from "./gemini-client.js";
 import { nutritionGeminiService } from "./nutrition-gemini.service.js";
 
@@ -393,6 +394,8 @@ export const asistenteService = {
       sustitucion?: { alimento: string; gramos: number };
     },
   ) {
+    await assertConsentimientoIa(alumnaId);
+
     if (options?.intent === "sustitucion") {
       return this.sustitucionAlimento(alumnaId, options.sustitucion!);
     }

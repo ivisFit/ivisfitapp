@@ -10,6 +10,7 @@ import { PwaInstallSettingsCard } from "@/components/pwa/PwaInstallButton";
 import { LoginVideoSettings } from "@/features/auth/components/LoginVideoSettings";
 import { ProfilePhotoSettings } from "@/features/auth/components/ProfilePhotoSettings";
 import { authClient } from "@/lib/auth-client";
+import { POLITICA_USO_IA_PDF_PATH } from "@/features/legal/politica-uso-ia";
 import { alumnaRoutes, publicRoutes } from "@/routes/paths";
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -153,6 +154,21 @@ export function AjustesPage() {
           </Link>
         </div>
       ) : null}
+
+      <div className="feature-card">
+        <h2>Uso de inteligencia artificial</h2>
+        <p>
+          Cómo IVIIS FIT usa IA en la app y en la web, qué datos se envían y cómo
+          retirar esa autorización.
+        </p>
+        <p>
+          <Link href={publicRoutes.politicaUsoIa}>Leer la política</Link>
+          {" · "}
+          <a href={POLITICA_USO_IA_PDF_PATH} download>
+            Descargar PDF
+          </a>
+        </p>
+      </div>
 
       <div className="feature-card">
         <h2>Contraseña</h2>

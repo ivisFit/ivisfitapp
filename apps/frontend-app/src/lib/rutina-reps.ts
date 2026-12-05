@@ -26,6 +26,24 @@ export function clampPrescription(value: number, unidad: UnidadEjercicio): numbe
   return Math.min(max, Math.max(REPS_MIN, Math.round(value)));
 }
 
+export function clampSeries(value: number): number {
+  if (!Number.isFinite(value)) return SERIES_MIN;
+  return Math.min(SERIES_MAX, Math.max(SERIES_MIN, Math.round(value)));
+}
+
+export function prescriptionForSerie(
+  series: number,
+  repeticiones: number,
+  serieIndex: number,
+  repeticionesPorSerie?: number[],
+): number {
+  const safeIndex = Math.min(Math.max(serieIndex, 0), series - 1);
+  if (isRepeticionesPorSerieActive(series, repeticionesPorSerie)) {
+    return repeticionesPorSerie[safeIndex] ?? repeticiones;
+  }
+  return repeticiones;
+}
+
 export function isRepeticionesPorSerieActive(
   series: number,
   repeticionesPorSerie?: number[],

@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { alumnaSugerenciasNutricionService } from "../services/alumna-sugerencias-nutricion.service.js";
 import { planNutricionalService } from "../services/plan-nutricional.service.js";
 import { getUsuarioForSession } from "../services/me.service.js";
 import { createJob, getJob } from "../services/job-registry.js";
@@ -285,6 +286,32 @@ export const planNutricionalController = {
     }
     const { alumnaId, plan } = req.body;
     const result = await planNutricionalService.validateForPublish(alumnaId, plan);
+    res.json(result);
+  },
+
+  async sustitucionAlumna(req: Request, res: Response) {
+    const usuario = await getUsuarioForSession(req);
+    if (usuario.rol !== "alumna") {
+      throw new AppError(403, "No tenés permiso para esta acción");
+    }
+    const body = req.body as { alimento: string; gramos: number };
+    const result = await alumnaSugerenciasNutricionService.sustitucionAlimento(
+      usuario.id,
+      body,
+    );
+    res.json(result);
+  },
+
+  async ideasMenuAlumna(req: Request, res: Response) {
+    const usuario = await getUsuarioForSession(req);
+    if (usuario.rol !== "alumna") {
+      throw new AppError(403, "No tenés permiso para esta acción");
+    }
+    const body = req.body as {
+      comidaNombre: string;
+      ingredientes: Array<{ nombre: string; cantidad: number; unidad: string }>;
+    };
+    const result = await alumnaSugerenciasNutricionService.ideasMenu(usuario.id, body);
     res.json(result);
   },
 

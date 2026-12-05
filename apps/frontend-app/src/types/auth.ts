@@ -32,6 +32,7 @@ export interface AuthUser {
   soloAlimentacion?: boolean;
   tutorialesVistos?: boolean;
   onboardingCompletado?: boolean;
+  consentimientoIaVersion?: string | null;
   notificaciones?: NotificacionesPreferencias;
   gamificacion?: GamificacionPerfil;
 }

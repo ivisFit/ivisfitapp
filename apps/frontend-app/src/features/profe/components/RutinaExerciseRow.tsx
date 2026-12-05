@@ -2,13 +2,15 @@
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { GripVertical } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components";
-import { EjercicioAutocomplete } from "@/features/profe/components/EjercicioAutocomplete";
+import { EjercicioPlaylistPicker } from "@/features/profe/components/EjercicioPlaylistPicker";
 import type { BancoEjercicio } from "@/features/profe/hooks/useBancoEjercicios";
 import type { EjercicioRutinaDraft } from "@/features/profe/lib/rutina-draft";
 import {
   clampPrescription,
+  clampSeries,
   isRepeticionesPorSerieActive,
   prescriptionMax,
   REPS_MIN,
@@ -84,9 +86,13 @@ type RutinaExerciseRowProps = {
   ejercicios: BancoEjercicio[];
   canRemove: boolean;
   canDrag: boolean;
+  canMoveUp: boolean;
+  canMoveDown: boolean;
   disabled?: boolean;
   onUpdate: (patch: Partial<Omit<EjercicioRutinaDraft, "localId">>) => void;
   onRemove: () => void;
+  onMoveUp: () => void;
+  onMoveDown: () => void;
 };
 
 function formatDescanso(seconds: number) {
@@ -100,9 +106,13 @@ export function RutinaExerciseRow({
   ejercicios,
   canRemove,
   canDrag,
+  canMoveUp,
+  canMoveDown,
   disabled,
   onUpdate,
   onRemove,
+  onMoveUp,
+  onMoveDown,
 }: RutinaExerciseRowProps) {
   const [editingExercise, setEditingExercise] = useState(!draft.ejercicioId);
   const selected = ejercicios.find((ejercicio) => ejercicio.id === draft.ejercicioId);
@@ -127,8 +137,7 @@ export function RutinaExerciseRow({
   });
 
   function updateSeries(nextSeries: number) {
-    const series = clampPrescription(nextSeries, "repeticiones");
-    const boundedSeries = Math.min(SERIES_MAX, Math.max(SERIES_MIN, series));
+    const boundedSeries = clampSeries(nextSeries);
     if (!perSetMode) {
       onUpdate({ series: boundedSeries });
       return;
@@ -211,23 +220,24 @@ export function RutinaExerciseRow({
           .join(" ")
       }
     >
-      <button
-        type="button"
-        ref={setActivatorNodeRef}
-        className="rutina-builder__exercise-index rutina-builder__exercise-drag"
-        disabled={disabled || !canDrag}
-        aria-label={`Arrastrar para reordenar el ejercicio ${index + 1}`}
-        {...attributes}
-        {...listeners}
-      >
-        {index + 1}
-      </button>
+      <div className="rutina-builder__exercise-order">
+        <span className="rutina-builder__exercise-index">{index + 1}</span>
+        <button
+          type="button"
+          ref={setActivatorNodeRef}
+          className="rutina-builder__exercise-drag"
+          disabled={disabled || !canDrag}
+          aria-label={`Arrastrar para reordenar el ejercicio ${index + 1}`}
+          {...attributes}
+          {...listeners}
+        >
+          <GripVertical size={16} aria-hidden="true" />
+        </button>
+      </div>
 
       <div className="rutina-builder__exercise-identity">
         {editingExercise || !selected ? (
-          <EjercicioAutocomplete
-            ejercicios={ejercicios}
-            value={selected?.nombre ?? ""}
+          <EjercicioPlaylistPicker
             selectedId={draft.ejercicioId}
             disabled={disabled}
             autoFocus={editingExercise}
@@ -497,6 +507,24 @@ export function RutinaExerciseRow({
       </div>
 
       <div className="rutina-builder__exercise-row-actions">
+        <Button
+          type="button"
+          variant="ghost"
+          disabled={disabled || !canMoveUp}
+          onClick={onMoveUp}
+          aria-label="Subir ejercicio"
+        >
+          ↑
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          disabled={disabled || !canMoveDown}
+          onClick={onMoveDown}
+          aria-label="Bajar ejercicio"
+        >
+          ↓
+        </Button>
         <Button
           type="button"
           variant="ghost"

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { objectIdSchema } from "./shared.js";
 
 function isYoutubeUrl(value: string): boolean {
   const trimmed = value.trim();
@@ -19,7 +20,7 @@ function isYoutubeUrl(value: string): boolean {
   }
 }
 
-const youtubeUrlSchema = z
+export const youtubeUrlSchema = z
   .string()
   .trim()
   .min(1)
@@ -29,6 +30,7 @@ export const createEjercicioSchema = z.object({
   nombre: z.string().min(1),
   videoUrl: youtubeUrlSchema,
   descripcion: z.string().trim().max(500).optional(),
+  playlistIds: z.array(objectIdSchema).optional(),
 });
 
 export const updateEjercicioSchema = createEjercicioSchema.partial();

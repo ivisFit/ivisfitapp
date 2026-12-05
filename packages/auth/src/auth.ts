@@ -163,6 +163,14 @@ function getAuthConfig() {
           type: "string" as const,
           required: false,
         },
+        consentimientoIaVersion: {
+          type: "string" as const,
+          required: false,
+        },
+        consentimientoIaAt: {
+          type: "string" as const,
+          required: false,
+        },
       },
     },
     databaseHooks: {

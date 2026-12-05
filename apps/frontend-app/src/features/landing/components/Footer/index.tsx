@@ -1,6 +1,8 @@
 "use client";
 
 import { Box } from "@mui/material";
+import Link from "next/link";
+import { publicRoutes } from "@/routes/paths";
 import { CONTACT_EMAIL, DISPLAY_PHONE, INSTAGRAM_URL, WEBSITE_URL } from "../../data/plans";
 import { HomeImg, HomeText } from "@/features/landing/cms/HomeCmsFields";
 
@@ -91,6 +93,9 @@ export const Footer = () => {
           </Box>
           <Box component="a" sx={linkSx} href={WEBSITE_URL} target="_blank" rel="noopener noreferrer">
             www.ivisfit.com
+          </Box>
+          <Box component={Link} sx={linkSx} href={publicRoutes.politicaUsoIa}>
+            Política de uso de IA
           </Box>
         </Box>
 

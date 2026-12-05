@@ -56,7 +56,7 @@ export const ajustesNavItem: NavItem = {
   shortLabel: "Ajustes",
 };
 
-/** Bottom nav móvil: 3 ítems core + Asistente en menú "Más" */
+/** Bottom nav móvil: 3 ítems core + Más */
 export const alumnaBottomNav: NavItem[] = [
   { href: alumnaRoutes.rutina, label: "Mi rutina", icon: "routine", shortLabel: "Rutina" },
   {
@@ -70,13 +70,6 @@ export const alumnaBottomNav: NavItem[] = [
 
 /** Bottom sheet "Más" en mobile alumna */
 export const alumnaMobileMoreNav: NavItem[] = [
-  {
-    href: alumnaRoutes.asistente,
-    label: "Asistente",
-    icon: "sparkles",
-    shortLabel: "Asistente",
-  },
-  { href: alumnaRoutes.mensajes, label: "Mensajes", icon: "chat" },
   {
     href: alumnaRoutes.biblioteca,
     label: "Biblioteca",
@@ -97,12 +90,6 @@ export const alumnaNav: NavItem[] = [
     shortLabel: "Comida",
   },
   { href: alumnaRoutes.progreso, label: "Progreso", icon: "progress" },
-  {
-    href: alumnaRoutes.mensajes,
-    label: "Mensajes",
-    icon: "chat",
-    shortLabel: "Msgs",
-  },
   {
     href: alumnaRoutes.biblioteca,
     label: "Biblioteca",

@@ -270,9 +270,22 @@
 .chatbot-panel__error,
 .chatbot-panel__composer,
 .chatbot-panel__chips-wrap,
-.chatbot-panel__ctas {
+.chatbot-panel__ctas,
+.chatbot-panel__legal {
   position: relative;
   z-index: 1;
+}
+
+.chatbot-panel__legal {
+  margin: 0;
+  padding: 0.55rem 1rem 0.85rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 62%);
+}
+
+.chatbot-panel__legal a {
+  color: var(--cb-gold, #e1aa43);
 }
 
 /* ============================================================

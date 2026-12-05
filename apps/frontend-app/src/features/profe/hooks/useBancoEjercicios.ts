@@ -24,6 +24,7 @@ type EjercicioPayload = {
   nombre: string;
   videoUrl: string;
   descripcion: string;
+  playlistIds?: string[];
 };
 
 function mapEjercicioFromApi(doc: EjercicioApiDoc | null | undefined): BancoEjercicio | null {

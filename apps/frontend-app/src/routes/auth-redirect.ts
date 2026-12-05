@@ -45,10 +45,8 @@ const ALUMNA_ROUTE_PREFIXES = [
   alumnaRoutes.tutoriales,
   alumnaRoutes.logros,
   alumnaRoutes.bienvenida,
-  alumnaRoutes.asistente,
   alumnaRoutes.reunion,
   alumnaRoutes.miPerfil,
-  alumnaRoutes.mensajes,
   alumnaRoutes.biblioteca,
   sharedRoutes.ajustes,
 ] as const;

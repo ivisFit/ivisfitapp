@@ -7,14 +7,12 @@ import { NavIcon } from "@/components/icons/nav-icons";
 import type { NavItem } from "@/config/navigation";
 import { AlumnaSchemeToggle } from "@/components/layout/AlumnaSchemeToggle";
 import { PwaInstallButton } from "@/components/pwa/PwaInstallButton";
-import { alumnaRoutes } from "@/routes/paths";
 import { isNavLinkActive } from "@/lib/nav-active";
 
 type AppBottomNavMoreSheetProps = {
   open: boolean;
   onClose: () => void;
   items: NavItem[];
-  mensajesUnread?: number;
   showSchemeToggle?: boolean;
 };
 
@@ -40,7 +38,6 @@ export function AppBottomNavMoreSheet({
   open,
   onClose,
   items,
-  mensajesUnread = 0,
   showSchemeToggle = true,
 }: AppBottomNavMoreSheetProps) {
   const pathname = usePathname() ?? "";
@@ -131,8 +128,6 @@ export function AppBottomNavMoreSheet({
         <ul className="app-bottom-nav-more-sheet__list">
           {items.map((item, index) => {
             const active = isNavLinkActive(pathname, item.href);
-            const showBadge =
-              item.href === alumnaRoutes.mensajes && mensajesUnread > 0;
             return (
               <li
                 key={item.href}
@@ -155,11 +150,6 @@ export function AppBottomNavMoreSheet({
                 >
                   <span className="app-bottom-nav-more-sheet__item-icon">
                     <NavIcon id={item.icon} size={22} />
-                    {showBadge ? (
-                      <span className="app-nav-badge" aria-hidden>
-                        {mensajesUnread > 9 ? "9+" : mensajesUnread}
-                      </span>
-                    ) : null}
                   </span>
                   <span className="app-bottom-nav-more-sheet__item-label">
                     {item.label}

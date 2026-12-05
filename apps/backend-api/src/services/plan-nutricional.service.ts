@@ -34,6 +34,11 @@ import {
   parseCondicionesSemana,
   planDeArmadoSemana,
 } from "../lib/plan-condiciones-semana.js";
+import {
+  MENSAJE_FALTA_CONSENTIMIENTO_IA,
+  alumnaAceptoPoliticaIa,
+  assertConsentimientoIa,
+} from "../lib/consentimiento-ia.js";
 import { AppError, assertFound } from "../utils/errors.js";
 import { medicionesService } from "./mediciones.service.js";
 import {
@@ -580,6 +585,8 @@ export const planNutricionalService = {
     macrosOverride?: MacrosObjetivo,
     instruccion?: string,
   ) {
+    await assertConsentimientoIa(alumnaId);
+
     const evaluacion = await EvaluacionNutricional.findOne({
       alumnaId,
       completada: true,
@@ -785,6 +792,8 @@ export const planNutricionalService = {
   },
 
   async generateComida(input: GenerarComidaPlanInput) {
+    await assertConsentimientoIa(input.alumnaId);
+
     const evaluacion = await EvaluacionNutricional.findOne({
       alumnaId: input.alumnaId,
       completada: true,
@@ -1094,6 +1103,10 @@ export const planNutricionalService = {
     alumnaId?: string,
     planId?: string,
   ) {
+    if (alumnaId) {
+      await assertConsentimientoIa(alumnaId);
+    }
+
     let evaluacion = null;
     let plan = null;
     let alumnaNombre: string | undefined;
@@ -1139,6 +1152,7 @@ export const planNutricionalService = {
     ]);
     assertFound(evaluacion, "Evaluación nutricional no encontrada");
 
+    const aceptoPolitica = await alumnaAceptoPoliticaIa(alumnaId);
     const pesoKg = ultimaMedicion?.pesoCorporalKg ?? undefined;
     const composicionCorporal =
       ultimaMedicion && (pesoKg || ultimaMedicion.metricas?.porcentajeGrasaCorporal != null)
@@ -1152,11 +1166,13 @@ export const planNutricionalService = {
           }
         : undefined;
 
-    const briefing = await nutritionGeminiService.buildEvaluacionBriefing(
-      evaluacion.toObject(),
-      alumna?.nombre ?? "Alumna",
-      composicionCorporal,
-    );
+    const briefing = aceptoPolitica
+      ? await nutritionGeminiService.buildEvaluacionBriefing(
+          evaluacion.toObject(),
+          alumna?.nombre ?? "Alumna",
+          composicionCorporal,
+        )
+      : MENSAJE_FALTA_CONSENTIMIENTO_IA;
 
     return {
       briefing,

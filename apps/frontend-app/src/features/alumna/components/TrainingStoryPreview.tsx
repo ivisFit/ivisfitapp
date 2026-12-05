@@ -7,6 +7,7 @@ import { YoutubePlayer } from "@/components/YoutubePlayer";
 import { DayIntroMedia } from "@/features/alumna/components/DayIntroMedia";
 import { ExerciseDayPlaylistModal } from "@/features/alumna/components/ExerciseDayPlaylistModal";
 import { ExerciseWeightLog } from "@/features/alumna/components/ExerciseWeightLog";
+import { SustitucionEjercicioFlow } from "@/features/alumna/components/SustitucionEjercicioFlow";
 import { RestTimerModal } from "@/features/alumna/components/RestTimerModal";
 import {
   useHistoricoPesos,
@@ -29,7 +30,11 @@ import {
 } from "@/lib/youtube";
 import type { RutinaDay } from "@/features/alumna/lib/rutina-day";
 import type { RutinaDetail, RutinaMediaAsset } from "@/features/alumna/types/rutina";
-import { formatSeriesReps } from "@/lib/rutina-reps";
+import {
+  formatSeriesReps,
+  normalizeUnidad,
+  prescriptionForSerie,
+} from "@/lib/rutina-reps";
 import { isPlanExerciseDone } from "@/features/alumna/lib/rutina-day-progress";
 
 import type { RutinaProgresoRecord } from "@/features/alumna/types/rutina-progreso";
@@ -183,6 +188,9 @@ export function TrainingStoryPreview({
   );
   const [stepIndex, setStepIndex] = useState(0);
   const [selectedVideoKey, setSelectedVideoKey] = useState<string | null>(null);
+  const [reemplazoDisplay, setReemplazoDisplay] = useState<
+    Record<string, { nombre: string; videoUrl: string }>
+  >({});
   const [playlistOpen, setPlaylistOpen] = useState(false);
   const [playlistInitialExerciseId, setPlaylistInitialExerciseId] = useState<
     string | undefined
@@ -190,6 +198,10 @@ export function TrainingStoryPreview({
   const [restTimerExerciseKey, setRestTimerExerciseKey] = useState<string | null>(
     null,
   );
+  const [workTimerExerciseKey, setWorkTimerExerciseKey] = useState<string | null>(
+    null,
+  );
+  const [workTimerSerieIndex, setWorkTimerSerieIndex] = useState(0);
   const progressFromHook = useRutinaProgreso(
     rutina.id,
     rutina,
@@ -204,6 +216,7 @@ export function TrainingStoryPreview({
     dayInfo.numeroSemana,
     dayInfo.nombreDia,
   );
+
   const completedIds = dayProgreso?.ejerciciosCompletados ?? [];
   const { logsByEjercicioId } = useLogsPesos({
     rutinaId: rutina.id,
@@ -247,10 +260,17 @@ export function TrainingStoryPreview({
   const activeIndex = currentStep?.kind === "exercise" ? currentStep.index : 0;
   const isLastExercise =
     currentStep?.kind === "exercise" && currentStep.index === totalExercises - 1;
-  const activeEjercicio =
+  const activeEjercicioBase =
     currentStep?.kind === "exercise"
       ? currentStep.ejercicio
       : dayInfo.ejercicios[activeIndex];
+  const activeSlotId = activeEjercicioBase?.id ?? "";
+  const activeOverride = activeSlotId ? reemplazoDisplay[activeSlotId] : undefined;
+  const activeEjercicio = activeEjercicioBase
+    ? activeOverride
+      ? { ...activeEjercicioBase, nombre: activeOverride.nombre, videoUrl: activeOverride.videoUrl }
+      : activeEjercicioBase
+    : undefined;
   const activeExerciseId = activeEjercicio
     ? getExerciseKey(activeEjercicio.id)
     : null;
@@ -269,11 +289,23 @@ export function TrainingStoryPreview({
   const selectedVideoWatchUrl = selectedVideoExercise?.videoUrl
     ? getYoutubeWatchUrl(selectedVideoExercise.videoUrl)
     : null;
+  const activeEjercicioEnSegundos =
+    activeEjercicio && normalizeUnidad(activeEjercicio.unidad) === "segundos";
+  const activeSerieSegundos = activeEjercicio
+    ? prescriptionForSerie(
+        activeEjercicio.series,
+        activeEjercicio.repeticiones,
+        workTimerSerieIndex,
+        activeEjercicio.repeticionesPorSerie,
+      )
+    : 0;
 
   useEffect(() => {
     setStepIndex(0);
     setSelectedVideoKey(null);
     setRestTimerExerciseKey(null);
+    setWorkTimerExerciseKey(null);
+    setWorkTimerSerieIndex(0);
   }, [dayDateKey]);
 
   async function handleSkipDay() {
@@ -328,6 +360,8 @@ export function TrainingStoryPreview({
     if (nextIndex < 0) return;
     setStepIndex(nextIndex);
     setRestTimerExerciseKey(null);
+    setWorkTimerExerciseKey(null);
+    setWorkTimerSerieIndex(0);
   }
 
   function openPlaylist(exerciseId?: string) {
@@ -344,12 +378,23 @@ export function TrainingStoryPreview({
   function goNext() {
     if (isLastStep) return;
     setRestTimerExerciseKey(null);
+    setWorkTimerExerciseKey(null);
+    setWorkTimerSerieIndex(0);
     setStepIndex((current) => Math.min(current + 1, sequence.length - 1));
   }
 
   function goPrev() {
     setRestTimerExerciseKey(null);
+    setWorkTimerExerciseKey(null);
+    setWorkTimerSerieIndex(0);
     setStepIndex((current) => Math.max(current - 1, 0));
+  }
+
+  function openWorkTimer() {
+    if (!activeExerciseId) return;
+    setRestTimerExerciseKey(null);
+    setWorkTimerSerieIndex(0);
+    setWorkTimerExerciseKey(activeExerciseId);
   }
 
   const steps = sequence.map((step, index) => {
@@ -592,6 +637,28 @@ export function TrainingStoryPreview({
               <h3 className="training-story__exercise-name">
                 {activeEjercicio.nombre}
               </h3>
+              <SustitucionEjercicioFlow
+                slotEjercicioId={activeSlotId}
+                slotEjercicioNombre={activeEjercicioBase?.nombre ?? activeEjercicio.nombre}
+                rutinaId={rutina.id}
+                dateKey={dayDateKey}
+                numeroSemana={dayInfo.numeroSemana}
+                nombreDia={dayInfo.nombreDia}
+                ejerciciosCompletados={completedIds}
+                ejercicioReemplazos={dayProgreso?.ejercicioReemplazos}
+                diaCompletado={Boolean(dayProgreso?.diaCompletado)}
+                diaOmitido={dayProgreso?.diaOmitido}
+                upsertProgreso={upsertProgreso}
+                onApplied={(reemplazo) => {
+                  setReemplazoDisplay((current) => ({
+                    ...current,
+                    [activeSlotId]: {
+                      nombre: reemplazo.nombre,
+                      videoUrl: reemplazo.videoUrl,
+                    },
+                  }));
+                }}
+              />
               <span className="training-story__exercise-scheme">
                 {formatSeriesReps(
                   activeEjercicio.series,
@@ -626,11 +693,27 @@ export function TrainingStoryPreview({
                   <span className="training-story__action-label">Playlist</span>
                 </button>
               ) : null}
+              {activeEjercicioEnSegundos ? (
+                <button
+                  className="training-story__action-btn"
+                  type="button"
+                  aria-label={`Cronómetro de ${activeSerieSegundos} segundos`}
+                  onClick={openWorkTimer}
+                >
+                  <RestTimerIcon size={18} />
+                  <span className="training-story__action-label">
+                    Cronómetro · {activeSerieSegundos}s
+                  </span>
+                </button>
+              ) : null}
               <button
                 className="training-story__action-btn"
                 type="button"
                 aria-label={`Descanso ${formatDescanso(activeEjercicio.descansoSegundos)}`}
-                onClick={() => setRestTimerExerciseKey(activeExerciseId)}
+                onClick={() => {
+                  setWorkTimerExerciseKey(null);
+                  setRestTimerExerciseKey(activeExerciseId);
+                }}
               >
                 <RestTimerIcon size={18} />
                 <span className="training-story__action-label">
@@ -782,6 +865,23 @@ export function TrainingStoryPreview({
             document.body,
           )
         : null}
+
+      {workTimerExerciseKey === activeExerciseId && activeEjercicio ? (
+        <RestTimerModal
+          variant="work"
+          ejercicioNombre={activeEjercicio.nombre}
+          descansoSegundos={activeSerieSegundos}
+          contextLabel={`Serie ${workTimerSerieIndex + 1} de ${activeEjercicio.series}`}
+          hasNextSerie={workTimerSerieIndex < activeEjercicio.series - 1}
+          onNextSerie={() =>
+            setWorkTimerSerieIndex((current) => current + 1)
+          }
+          onClose={() => {
+            setWorkTimerExerciseKey(null);
+            setWorkTimerSerieIndex(0);
+          }}
+        />
+      ) : null}
 
       {restTimerExerciseKey === activeExerciseId && activeEjercicio ? (
         <RestTimerModal

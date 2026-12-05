@@ -102,6 +102,7 @@ async function main() {
       $set: {
         nombre: ALUMNA_NAME,
         correo: ALUMNA_EMAIL,
+        telefono: "099000001",
         rol: "alumna",
         estadoAdmision: "admitida",
         modoPlan: "ambos",
@@ -109,7 +110,6 @@ async function main() {
         tutorialesVistos: true,
       },
       $setOnInsert: {
-        telefono: "",
         fechaRegistro: new Date(),
       },
     },

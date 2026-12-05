@@ -780,4 +780,34 @@ Máximo 6 oraciones cortas más la lista de alternativas.`;
 
     return generateNutritionText(instruction, bullets, 1024);
   },
+
+  async ideasMenuComida(input: {
+    comidaNombre: string;
+    ingredientes: Array<{ nombre: string; cantidad: number; unidad: string }>;
+    evaluacion?: EvaluacionContext;
+    plan?: Pick<
+      CreatePlanNutricionalInput,
+      "titulo" | "macrosObjetivo" | "dias" | "observacionesProfe"
+    >;
+    alumnaNombre?: string;
+  }) {
+    const lista = input.ingredientes
+      .map((ing) => `• ${ing.nombre}: ${ing.cantidad} ${ing.unidad}`)
+      .join("\n");
+
+    const fallback = `Ideas para variar "${input.comidaNombre}" respetando tu plan:\n${lista}\nProbá cambiar la preparación o combinar los mismos alimentos de otra forma.`;
+
+    const instruction = `Sos asistente nutricional para la alumna${input.alumnaNombre ? ` ${input.alumnaNombre}` : ""}.
+La comida del plan se llama "${input.comidaNombre}" y tiene estos ingredientes con estas cantidades (OBLIGATORIO respetarlas):
+${lista}
+${input.evaluacion ? `Evaluación (restricciones): ${JSON.stringify(input.evaluacion)}` : ""}
+${input.plan ? `Plan publicado (contexto): ${JSON.stringify(input.plan.macrosObjetivo)}` : ""}
+
+Proponé 2 o 3 variantes de menú para ESA comida usando los mismos alimentos y cantidades indicados (podés redistribuir entre plato principal y acompañamiento, cambiar preparación o orden).
+NO inventes alimentos nuevos fuera de la lista.
+NO hagas preguntas abiertas.
+Español rioplatense, concreto, máximo 8 oraciones cortas.`;
+
+    return generateNutritionText(instruction, fallback, 1024);
+  },
 };

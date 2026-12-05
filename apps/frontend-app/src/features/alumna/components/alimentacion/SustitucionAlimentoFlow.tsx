@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Button, Input } from "@/components";
 import { apiFetch } from "@/lib/api";
 
@@ -13,22 +13,31 @@ type SustitucionResponse = {
 type SustitucionAlimentoFlowProps = {
   title?: string;
   description?: string;
-  onOpenAssistant?: () => void;
-  assistantButtonLabel?: string;
+  initialAlimento?: string;
+  initialGramos?: number;
+  lockInputs?: boolean;
 };
 
 export function SustitucionAlimentoFlow({
   title = "Hacer una sustitución",
-  description = "Contame qué comiste y cuántos gramos, y te propongo alternativas alineadas a tu plan.",
-  onOpenAssistant,
-  assistantButtonLabel = "Consultar otra cosa",
+  description = "Te propongo alternativas alineadas a tu plan con las cantidades indicadas.",
+  initialAlimento = "",
+  initialGramos = 100,
+  lockInputs = false,
 }: SustitucionAlimentoFlowProps) {
-  const [alimento, setAlimento] = useState("");
-  const [gramos, setGramos] = useState(100);
+  const [alimento, setAlimento] = useState(initialAlimento);
+  const [gramos, setGramos] = useState(initialGramos);
   const [reply, setReply] = useState<string | null>(null);
   const [whatsappHref, setWhatsappHref] = useState<string | undefined>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setAlimento(initialAlimento);
+    setGramos(initialGramos);
+    setReply(null);
+    setError(null);
+  }, [initialAlimento, initialGramos]);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -40,21 +49,17 @@ export function SustitucionAlimentoFlow({
     setWhatsappHref(undefined);
 
     try {
-      const response = await apiFetch<SustitucionResponse>("/api/asistente/chat", {
+      const response = await apiFetch<SustitucionResponse>("/api/plan-nutricional/sustitucion", {
         method: "POST",
         body: JSON.stringify({
-          intent: "sustitucion",
-          categoria: "alimentacion",
-          sustitucion: {
-            alimento: alimento.trim(),
-            gramos,
-          },
+          alimento: alimento.trim(),
+          gramos,
         }),
       });
       setReply(response.reply);
       setWhatsappHref(response.whatsappHref);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "No se pudo obtener alternativas");
+      setError(err instanceof Error ? err.message : "No se pudieron obtener alternativas");
     } finally {
       setLoading(false);
     }
@@ -74,7 +79,7 @@ export function SustitucionAlimentoFlow({
           value={alimento}
           onChange={(event) => setAlimento(event.target.value)}
           placeholder="Ej. pollo, arroz..."
-          disabled={loading}
+          disabled={loading || lockInputs}
         />
         <Input
           label="Gramos"
@@ -84,7 +89,7 @@ export function SustitucionAlimentoFlow({
           step="any"
           value={gramos}
           onChange={(event) => setGramos(Number(event.target.value) || 0)}
-          disabled={loading}
+          disabled={loading || lockInputs}
         />
         <Button type="submit" disabled={loading || !alimento.trim() || gramos <= 0}>
           {loading ? "Buscando alternativas..." : "Ver alternativas"}
@@ -103,15 +108,6 @@ export function SustitucionAlimentoFlow({
           ) : null}
         </div>
       ) : null}
-
-      {onOpenAssistant ? (
-        <Button type="button" variant="ghost" onClick={onOpenAssistant}>
-          {assistantButtonLabel}
-        </Button>
-      ) : null}
     </section>
   );
 }
-
-export const SUSTITUCION_KEYWORDS =
-  /\b(sustitu(?:ción|cion|ir)|reemplaz(?:ar|o)|cambiar alimento)\b/i;

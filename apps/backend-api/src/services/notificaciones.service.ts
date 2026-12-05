@@ -1,12 +1,10 @@
 import {
   CheckinAlimentacion,
-  MensajeCoach,
   NotificacionProfe,
   Usuario,
   emitNotificacionProfe,
   notificacionAdmisionNueva,
   notificacionCheckinAtencion,
-  notificacionMensajeAlumna,
   notificacionSaludPendiente,
 } from "@ivisfit/database";
 import { getTodayDateKey } from "./checkins-alimentacion.service.js";
@@ -68,32 +66,6 @@ async function reconcilePendientes() {
     );
   }
 
-  const unread = await MensajeCoach.aggregate<{
-    _id: unknown;
-    cuerpo: string;
-  }>([
-    { $match: { autorRol: "alumna", leidoAt: { $exists: false } } },
-    { $sort: { createdAt: -1 } },
-    { $group: { _id: "$alumnaId", cuerpo: { $first: "$cuerpo" } } },
-  ]);
-
-  if (unread.length > 0) {
-    const ids = unread.map((row) => row._id);
-    const alumnas = await Usuario.find({ _id: { $in: ids } }).select("nombre");
-    const nombres = new Map(alumnas.map((alumna) => [String(alumna._id), alumna.nombre]));
-
-    for (const row of unread) {
-      const alumnaId = String(row._id);
-      await emitNotificacionProfe(
-        notificacionMensajeAlumna(
-          alumnaId,
-          nombres.get(alumnaId) ?? "Una alumna",
-          row.cuerpo,
-        ),
-      );
-    }
-  }
-
   const conSalud = await Usuario.find({
     rol: "alumna",
     healthChangesPending: { $exists: true },
@@ -151,7 +123,7 @@ async function ensureReconciled() {
 export const notificacionesService = {
   async list() {
     await ensureReconciled();
-    const docs = await NotificacionProfe.find()
+    const docs = await NotificacionProfe.find({ tipo: { $ne: "mensaje_alumna" } })
       .sort({ updatedAt: -1 })
       .limit(80)
       .lean();
@@ -160,7 +132,10 @@ export const notificacionesService = {
 
   async unreadCount() {
     await ensureReconciled();
-    const count = await NotificacionProfe.countDocuments({ leidaAt: null });
+    const count = await NotificacionProfe.countDocuments({
+      leidaAt: null,
+      tipo: { $ne: "mensaje_alumna" },
+    });
     return { count };
   },
 

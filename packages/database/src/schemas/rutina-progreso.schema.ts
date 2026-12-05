@@ -9,6 +9,7 @@ export const upsertRutinaProgresoSchema = z.object({
   numeroSemana: z.number().int().positive(),
   nombreDia: z.string().min(1),
   ejerciciosCompletados: z.array(z.string().min(1)).default([]),
+  ejercicioReemplazos: z.record(z.string().min(1), z.string().min(1)).optional(),
   diaCompletado: z.boolean().default(false),
   diaOmitido: z.boolean().default(false),
 });

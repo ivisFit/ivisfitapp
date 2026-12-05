@@ -9,6 +9,7 @@ import {
   validateComprobanteFile,
   validateRegisterStep,
 } from "@/features/auth/lib/register-form";
+import { POLITICA_USO_IA_VERSION } from "@/features/legal/politica-uso-ia";
 import { apiFetch } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 
@@ -114,6 +115,8 @@ export function useRegisterForm() {
         comprobantePagoNombreArchivo: uploadedComprobante.nombreArchivo,
         comprobantePagoFormato: uploadedComprobante.formato,
         comprobantePagoBytes: uploadedComprobante.bytes?.toString(),
+        consentimientoIaVersion: POLITICA_USO_IA_VERSION,
+        consentimientoIaAt: new Date().toISOString(),
       });
 
       if (result.error) {

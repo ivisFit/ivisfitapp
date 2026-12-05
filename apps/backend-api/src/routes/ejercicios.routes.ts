@@ -11,6 +11,10 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 export const ejerciciosRouter = Router();
 
 ejerciciosRouter.get("/", asyncHandler(ejerciciosController.list));
+ejerciciosRouter.get(
+  "/:id/reemplazos-playlist",
+  asyncHandler(ejerciciosController.reemplazosPlaylists),
+);
 ejerciciosRouter.get("/:id", asyncHandler(ejerciciosController.getById));
 ejerciciosRouter.post(
   "/",

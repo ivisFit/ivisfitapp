@@ -16,6 +16,11 @@ const rutinaProgresoSchema = new Schema(
     numeroSemana: { type: Number, required: true },
     nombreDia: { type: String, required: true },
     ejerciciosCompletados: { type: [String], default: [] },
+    ejercicioReemplazos: {
+      type: Map,
+      of: String,
+      default: undefined,
+    },
     diaCompletado: { type: Boolean, default: false },
     diaOmitido: { type: Boolean, default: false },
     fechaCompletado: { type: String },

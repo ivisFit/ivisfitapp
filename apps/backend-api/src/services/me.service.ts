@@ -1,7 +1,9 @@
 import type { Request } from "express";
 import {
   Usuario,
+  POLITICA_USO_IA_VERSION,
   resolveModoPlan,
+  type AceptarConsentimientoIaInput,
   type CompletarOnboardingInput,
   type UpdateMeProfileInput,
   type UpdateNotificacionesInput,
@@ -89,6 +91,10 @@ function serializeUsuario(usuario: {
     estado?: string;
     fechaVencimiento?: Date | null;
   };
+  consentimientoIa?: {
+    version?: string;
+    aceptadoAt?: Date;
+  };
 }) {
   const notificaciones = {
     ...NOTIFICACIONES_DEFAULT,
@@ -137,6 +143,12 @@ function serializeUsuario(usuario: {
           fechaVencimiento: usuario.membresia.fechaVencimiento ?? null,
         }
       : undefined,
+    consentimientoIa: usuario.consentimientoIa?.version
+      ? {
+          version: usuario.consentimientoIa.version,
+          aceptadoAt: usuario.consentimientoIa.aceptadoAt,
+        }
+      : undefined,
   };
 }
 
@@ -176,6 +188,26 @@ async function findUsuarioBySession(req: Request) {
 
 export async function getUsuarioForSession(req: Request) {
   const usuario = await findUsuarioBySession(req);
+  return serializeUsuario(usuario);
+}
+
+export async function aceptarConsentimientoIa(
+  req: Request,
+  input: AceptarConsentimientoIaInput,
+) {
+  const usuario = await findUsuarioBySession(req);
+  if (usuario.rol !== "alumna") {
+    throw new AppError(403, "No tenés permiso para esta acción");
+  }
+  if (input.version !== POLITICA_USO_IA_VERSION) {
+    throw new AppError(400, "La versión de la política no está vigente");
+  }
+
+  usuario.consentimientoIa = {
+    version: input.version,
+    aceptadoAt: new Date(),
+  };
+  await usuario.save();
   return serializeUsuario(usuario);
 }
 

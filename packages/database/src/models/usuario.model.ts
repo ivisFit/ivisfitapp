@@ -105,6 +105,10 @@ const usuarioSchema = new Schema(
       },
       fechaVencimiento: { type: Date },
     },
+    consentimientoIa: {
+      version: { type: String },
+      aceptadoAt: { type: Date },
+    },
   },
   { timestamps: true, collection: "usuarios" },
 );

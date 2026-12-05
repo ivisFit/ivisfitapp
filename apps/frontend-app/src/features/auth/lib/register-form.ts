@@ -25,6 +25,7 @@ export type RegisterFormData = {
   coberturaEmergenciaMedica: string;
   lesionesPatologias: string;
   alergias: string;
+  aceptaPoliticaIa: boolean;
 };
 
 export type UploadedComprobante = {
@@ -49,6 +50,7 @@ export const INITIAL_REGISTER_FORM: RegisterFormData = {
   coberturaEmergenciaMedica: "",
   lesionesPatologias: "",
   alergias: "",
+  aceptaPoliticaIa: false,
 };
 
 export const REGISTER_STEPS = [
@@ -141,6 +143,9 @@ export function validateRegisterStep(
       return null;
     }
     case 5: {
+      if (!data.aceptaPoliticaIa) {
+        return "Tenés que aceptar la política de uso de IA para continuar";
+      }
       if (!comprobante) return "Adjuntá el comprobante de pago para continuar";
       if (!ALLOWED_COMPROBANTE_TYPES.has(comprobante.type)) {
         return "El comprobante debe ser PDF, JPG, PNG o WebP";

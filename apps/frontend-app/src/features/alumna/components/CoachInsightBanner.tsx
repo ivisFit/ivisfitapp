@@ -32,7 +32,7 @@ function hrefForInsight(tipo: CoachInsightTipo): string | null {
     case "desafio_semanal":
       return alumnaRoutes.rutina;
     case "nota_coach":
-      return alumnaRoutes.mensajes;
+      return null;
     case "nuevo_record":
     case "racha_positiva":
       return alumnaRoutes.logros;

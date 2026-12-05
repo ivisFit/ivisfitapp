@@ -1026,6 +1026,16 @@
   font-size: clamp(1.1rem, 4vw, 1.45rem);
 }
 
+.rest-timer__context {
+  display: block;
+  margin-top: 0.15rem;
+  color: rgb(255 255 255 / 72%);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .rest-timer__header button {
   flex: 0 0 auto;
   color: var(--rutina-yellow);
@@ -2546,17 +2556,23 @@
   min-width: 0;
 }
 
-.rutina-builder__exercise-index {
+.rutina-builder__exercise-order {
   grid-area: index;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  align-self: start;
+  margin-top: 0.15rem;
+}
+
+.rutina-builder__exercise-index {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: start;
   width: 2rem;
   height: 2rem;
-  margin-top: 0.15rem;
   padding: 0;
-  border: 0;
   border-radius: 999px;
   background: rgb(225 170 67 / 15%);
   color: var(--color-gold, #e1aa43);
@@ -2565,6 +2581,16 @@
 }
 
 .rutina-builder__exercise-drag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted, rgb(255 255 255 / 55%));
   cursor: grab;
   touch-action: none;
 }
@@ -3295,7 +3321,7 @@
     align-items: start;
   }
 
-  .rutina-builder--alumna .rutina-builder__exercise-index {
+  .rutina-builder--alumna .rutina-builder__exercise-order {
     margin-top: 0;
     align-self: center;
   }

@@ -28,6 +28,8 @@ export const authClient = createAuthClient({
         comprobantePagoNombreArchivo: { type: "string", required: false },
         comprobantePagoFormato: { type: "string", required: false },
         comprobantePagoBytes: { type: "string", required: false },
+        consentimientoIaVersion: { type: "string", required: false },
+        consentimientoIaAt: { type: "string", required: false },
       },
     }),
     twoFactorClient({

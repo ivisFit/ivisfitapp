@@ -11,6 +11,8 @@
     "seed:alimentos": "tsx scripts/seed-alimentos.ts",
     "seed:plan-gaston": "tsx scripts/seed-plan-nutricional-gaston.ts",
     "seed:alumna-prueba": "tsx scripts/seed-alumna-prueba.ts",
+    "seed:alumna-prueba2": "node --env-file=.env ./node_modules/tsx/dist/cli.mjs scripts/seed-alumna-prueba2.ts",
+    "seed:plan-alumna-prueba2": "node --env-file=.env ./node_modules/tsx/dist/cli.mjs scripts/seed-plan-alumna-prueba2.ts",
     "seed:rutina-alumna-prueba": "tsx scripts/seed-rutina-alumna-prueba.ts",
     "sync:rutina-videos": "tsx scripts/sync-rutina-videos-from-templates.ts"
   },

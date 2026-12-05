@@ -6,13 +6,17 @@ import { ProfeChromeTabs } from "@/features/profe/components/ProfeChromeTabs";
 import { BancoEjercicios } from "@/features/profe/pages/BancoEjercicios";
 import { GestionAlimentos } from "@/features/profe/pages/GestionAlimentos";
 import { GestionTutoriales } from "@/features/profe/pages/GestionTutoriales";
+import { GestionPlaylists } from "@/features/profe/pages/GestionPlaylists";
+import { GestionVideosSemana } from "@/features/profe/pages/GestionVideosSemana";
 import {
   profeCatalogoAlimentosRoute,
+  profeCatalogoPlaylistsRoute,
   profeCatalogoTutorialesRoute,
+  profeCatalogoVideosSemanaRoute,
   profeRoutes,
 } from "@/routes/paths";
 
-type CatalogoTab = "ejercicios" | "alimentos" | "tutoriales";
+type CatalogoTab = "ejercicios" | "alimentos" | "tutoriales" | "playlists" | "videos-semana";
 
 function getTabFromSearchParams(
   searchParams: ReturnType<typeof useSearchParams>,
@@ -20,6 +24,8 @@ function getTabFromSearchParams(
   const tab = searchParams.get("tab");
   if (tab === "alimentos") return "alimentos";
   if (tab === "tutoriales") return "tutoriales";
+  if (tab === "playlists") return "playlists";
+  if (tab === "videos-semana") return "videos-semana";
   return "ejercicios";
 }
 
@@ -51,7 +57,11 @@ export function CatalogoView() {
         ? profeCatalogoAlimentosRoute()
         : next === "tutoriales"
           ? profeCatalogoTutorialesRoute()
-          : profeRoutes.catalogo;
+          : next === "playlists"
+            ? profeCatalogoPlaylistsRoute()
+            : next === "videos-semana"
+              ? profeCatalogoVideosSemanaRoute()
+              : profeRoutes.catalogo;
 
     router.replace(href);
   }
@@ -93,6 +103,18 @@ export function CatalogoView() {
               count: tutorialesCount,
               countLoading: tutorialesCountLoading,
               controls: "catalogo-panel-tutoriales",
+            },
+            {
+              id: "playlists",
+              label: "PLAYLISTS",
+              shortLabel: "Playl.",
+              controls: "catalogo-panel-playlists",
+            },
+            {
+              id: "videos-semana",
+              label: "VIDEOS SEMANA",
+              shortLabel: "Semana",
+              controls: "catalogo-panel-videos-semana",
             },
           ]}
         />
@@ -154,6 +176,28 @@ export function CatalogoView() {
                 setTutorialesCountLoading(false);
               }}
             />
+          </div>
+        ) : null}
+
+        {tab === "playlists" ? (
+          <div
+            id="catalogo-panel-playlists"
+            className="profe-tabbed-content__panel profe-embedded-page"
+            role="tabpanel"
+            aria-labelledby="catalogo-tab-playlists"
+          >
+            <GestionPlaylists embedded />
+          </div>
+        ) : null}
+
+        {tab === "videos-semana" ? (
+          <div
+            id="catalogo-panel-videos-semana"
+            className="profe-tabbed-content__panel profe-embedded-page"
+            role="tabpanel"
+            aria-labelledby="catalogo-tab-videos-semana"
+          >
+            <GestionVideosSemana embedded />
           </div>
         ) : null}
       </div>

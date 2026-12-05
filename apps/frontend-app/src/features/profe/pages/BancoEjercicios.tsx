@@ -12,12 +12,13 @@ import {
   type BancoEjercicio,
   useBancoEjercicios,
 } from "@/features/profe/hooks/useBancoEjercicios";
+import { usePlaylistsEjercicio } from "@/features/profe/hooks/usePlaylistsEjercicio";
 import { uniqueListKey } from "@/lib/map-doc-id";
 
 const PAGE_SIZE = 10;
 
 function getEmptyForm() {
-  return { nombre: "", videoUrl: "", descripcion: "" };
+  return { nombre: "", videoUrl: "", descripcion: "", playlistIds: [] as string[] };
 }
 
 export function BancoEjercicios({
@@ -39,6 +40,7 @@ export function BancoEjercicios({
     updateEjercicio,
     deleteEjercicio,
   } = useBancoEjercicios();
+  const { playlists } = usePlaylistsEjercicio();
   const dialog = useAppDialog();
   const [form, setForm] = useState(getEmptyForm);
   const [formKey, setFormKey] = useState(0);
@@ -91,10 +93,14 @@ export function BancoEjercicios({
 
   function handleEdit(ejercicio: BancoEjercicio) {
     setEditingId(ejercicio.id || null);
+    const playlistIds = playlists
+      .filter((pl) => pl.ejercicioIds.includes(ejercicio.id))
+      .map((pl) => pl.id);
     setForm({
       nombre: ejercicio.nombre,
       videoUrl: ejercicio.videoUrl.trim(),
       descripcion: ejercicio.descripcion,
+      playlistIds,
     });
     window.requestAnimationFrame(() => {
       formCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -115,6 +121,7 @@ export function BancoEjercicios({
       nombre: form.nombre.trim(),
       videoUrl: form.videoUrl.trim(),
       descripcion: form.descripcion.trim(),
+      playlistIds: form.playlistIds,
     };
 
     const success = editingId
@@ -196,6 +203,34 @@ export function BancoEjercicios({
               la app y no aparece en el canal.
             </p>
           </div>
+          <fieldset className="field">
+            <legend className="field__label">Añadir a playlist</legend>
+            {playlists.length === 0 ? (
+              <p className="field__hint">Creá playlists en la pestaña Playlist del catálogo.</p>
+            ) : (
+              <ul className="ejercicio-form__playlists">
+                {playlists.map((pl) => (
+                  <li key={pl.id}>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={form.playlistIds.includes(pl.id)}
+                        onChange={(event) => {
+                          setForm((current) => ({
+                            ...current,
+                            playlistIds: event.target.checked
+                              ? [...current.playlistIds, pl.id]
+                              : current.playlistIds.filter((id) => id !== pl.id),
+                          }));
+                        }}
+                      />
+                      {pl.titulo}
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </fieldset>
           <label className="field" htmlFor={`ejercicio-descripcion-${formKey}`}>
             <span className="field__label">Descripcion (opcional)</span>
             <textarea

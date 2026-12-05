@@ -77,7 +77,11 @@ export function RegisterStepper({ planTitle }: RegisterStepperProps) {
         return (
           <RegisterStepComprobante
             comprobante={comprobante}
+            aceptaPoliticaIa={formData.aceptaPoliticaIa}
             onComprobanteChange={handleComprobanteChange}
+            onAceptaPoliticaIaChange={(acepta) =>
+              updateField("aceptaPoliticaIa", acepta)
+            }
           />
         );
       default:
@@ -96,7 +100,13 @@ export function RegisterStepper({ planTitle }: RegisterStepperProps) {
       }
       subtitle="Completá tus datos paso a paso para solicitar tu ingreso al programa."
       className="auth-card--register auth-card--stepper"
-      footer={<Link href={publicRoutes.login}>Ya tengo cuenta</Link>}
+      footer={
+        <>
+          <Link href={publicRoutes.login}>Ya tengo cuenta</Link>
+          {" · "}
+          <Link href={publicRoutes.politicaUsoIa}>Política de uso de IA</Link>
+        </>
+      }
     >
       <div className="register-stepper">
         <RegisterStepperProgress currentStep={currentStep} />

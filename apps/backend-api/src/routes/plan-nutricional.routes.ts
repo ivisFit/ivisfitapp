@@ -5,10 +5,13 @@ import {
   createPlanNutricionalTemplateSchema,
   generarBorradorPlanSchema,
   generarComidaPlanSchema,
+  ideasMenuAlumnaSchema,
   nutricionChatSchema,
+  sustitucionAlimentoAlumnaSchema,
   updatePlanNutricionalSchema,
   validarPlanNutricionalSchema,
 } from "@ivisfit/database";
+import { rateLimitChatbot } from "../middleware/rateLimitChatbot.js";
 import { planNutricionalTemplateController } from "../controllers/plan-nutricional-template.controller.js";
 import { planNutricionalController } from "../controllers/plan-nutricional.controller.js";
 import { requireRole } from "../middleware/requireRole.js";
@@ -124,6 +127,20 @@ planNutricionalRouter.get(
   "/generar-comida/estado/:jobId",
   requireRole("profe"),
   asyncHandler(planNutricionalController.generateComidaStatus),
+);
+planNutricionalRouter.post(
+  "/sustitucion",
+  requireRole("alumna"),
+  rateLimitChatbot,
+  validateBody(sustitucionAlimentoAlumnaSchema),
+  asyncHandler(planNutricionalController.sustitucionAlumna),
+);
+planNutricionalRouter.post(
+  "/ideas-menu",
+  requireRole("alumna"),
+  rateLimitChatbot,
+  validateBody(ideasMenuAlumnaSchema),
+  asyncHandler(planNutricionalController.ideasMenuAlumna),
 );
 planNutricionalRouter.post(
   "/chat",

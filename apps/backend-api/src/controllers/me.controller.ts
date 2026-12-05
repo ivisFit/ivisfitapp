@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import {
+  aceptarConsentimientoIa as guardarConsentimientoIa,
   completarOnboarding,
   getUsuarioForSession,
   marcarTutorialesVistos,
@@ -21,6 +22,11 @@ export const meController = {
 
     const tienePliegues = await medicionesService.alumnaTienePliegues(usuario.id);
     res.json({ ...usuario, tienePliegues });
+  },
+
+  async aceptarConsentimientoIa(req: Request, res: Response) {
+    const usuario = await guardarConsentimientoIa(req, req.body);
+    res.json(usuario);
   },
 
   async markTutorialesVistos(req: Request, res: Response) {

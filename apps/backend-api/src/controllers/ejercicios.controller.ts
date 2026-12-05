@@ -13,6 +13,11 @@ export const ejerciciosController = {
     res.json(ejercicio);
   },
 
+  async reemplazosPlaylists(req: Request, res: Response) {
+    const data = await ejerciciosService.getReemplazosPlaylists(getParamId(req));
+    res.json(data);
+  },
+
   async create(req: Request, res: Response) {
     const ejercicio = await ejerciciosService.create(req.body);
     res.status(201).json(ejercicio);

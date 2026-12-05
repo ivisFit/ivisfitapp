@@ -92,6 +92,12 @@ const usuarioBaseSchema = z.object({
       fechaVencimiento: z.coerce.date().nullable().optional(),
     })
     .optional(),
+  consentimientoIa: z
+    .object({
+      version: z.string().min(1),
+      aceptadoAt: z.coerce.date(),
+    })
+    .optional(),
   healthChangesPending: z
     .object({
       mutualista: z

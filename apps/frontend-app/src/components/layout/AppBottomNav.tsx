@@ -15,7 +15,6 @@ import { AppBottomNavMoreSheet } from "@/components/layout/AppBottomNavMoreSheet
 import { BottomNavLink } from "@/components/layout/BottomNavLink";
 import { NavIcon } from "@/components/icons/nav-icons";
 import { useAuth } from "@/context/AuthContext";
-import { useMensajesUnread } from "@/features/alumna/hooks/useMensajesUnread";
 import { useProfeCola } from "@/features/profe/hooks/useProfeCola";
 import { isNavLinkActive } from "@/lib/nav-active";
 import { sharedRoutes } from "@/routes/paths";
@@ -30,8 +29,6 @@ export function AppBottomNav() {
   const [mounted, setMounted] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const { admisionesCount } = useProfeCola(user?.role === "profe");
-  const { count: mensajesUnread } = useMensajesUnread(user?.role === "alumna");
-
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -58,7 +55,6 @@ export function AppBottomNav() {
       : profeBottomNav
   ).filter((item) => item.href !== sharedRoutes.ajustes);
   const moreActive = isMoreNavActive(pathname, moreItems);
-  const showMensajesBadge = isAlumna && mensajesUnread > 0;
 
   return (
     <div className="app-bottom-nav-wrap">
@@ -66,7 +62,6 @@ export function AppBottomNav() {
         open={moreOpen}
         onClose={() => setMoreOpen(false)}
         items={moreItems}
-        mensajesUnread={mensajesUnread}
         showSchemeToggle={isAlumna}
       />
       <nav className="app-bottom-nav" aria-label="Navegación móvil">
@@ -95,11 +90,6 @@ export function AppBottomNav() {
         >
           <span className="app-bottom-nav__icon">
             <NavIcon id="more" size={24} />
-            {showMensajesBadge ? (
-              <span className="app-nav-badge" aria-hidden>
-                {mensajesUnread > 9 ? "9+" : mensajesUnread}
-              </span>
-            ) : null}
           </span>
           <span className="app-bottom-nav__label">Más</span>
         </button>

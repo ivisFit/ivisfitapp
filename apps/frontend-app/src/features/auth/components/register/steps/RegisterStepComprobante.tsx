@@ -1,15 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { getProfeWhatsappUrl } from "@/features/auth/lib/register-form";
+import { POLITICA_USO_IA_PDF_PATH } from "@/features/legal/politica-uso-ia";
+import { publicRoutes } from "@/routes/paths";
 
 type RegisterStepComprobanteProps = {
   comprobante: File | null;
+  aceptaPoliticaIa: boolean;
   onComprobanteChange: (file: File | null) => void;
+  onAceptaPoliticaIaChange: (acepta: boolean) => void;
 };
 
 export function RegisterStepComprobante({
   comprobante,
+  aceptaPoliticaIa,
   onComprobanteChange,
+  onAceptaPoliticaIaChange,
 }: RegisterStepComprobanteProps) {
   return (
     <div className="register-stepper__fields">
@@ -51,6 +58,27 @@ export function RegisterStepComprobante({
             onComprobanteChange(event.target.files?.[0] ?? null)
           }
         />
+      </label>
+
+      <label className="auth-checkbox politica-ia-aceptar">
+        <input
+          type="checkbox"
+          name="aceptaPoliticaIa"
+          checked={aceptaPoliticaIa}
+          onChange={(event) => onAceptaPoliticaIaChange(event.target.checked)}
+        />
+        <span>
+          Acepto la{" "}
+          <Link className="auth-link" href={publicRoutes.politicaUsoIa}>
+            política de uso de IA
+          </Link>{" "}
+          y autorizo a IVIIS FIT a enviar los datos que esa política describe a
+          Google para generar respuestas. También podés{" "}
+          <a className="auth-link" href={POLITICA_USO_IA_PDF_PATH} download>
+            descargar el PDF
+          </a>
+          .
+        </span>
       </label>
     </div>
   );

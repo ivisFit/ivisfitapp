@@ -12,6 +12,10 @@
     "./calendar": {
       "types": "./dist/lib/calendar-uy.d.ts",
       "default": "./dist/lib/calendar-uy.js"
+    },
+    "./politica-uso-ia": {
+      "types": "./dist/lib/politica-uso-ia.d.ts",
+      "default": "./dist/lib/politica-uso-ia.js"
     }
   },
   "scripts": {

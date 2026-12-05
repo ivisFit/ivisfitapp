@@ -7,6 +7,7 @@ export const publicRoutes = {
   solicitudPendiente: "/solicitud-pendiente",
   recuperar: "/login/recuperar",
   restablecer: "/login/restablecer",
+  politicaUsoIa: "/politica-uso-ia",
 } as const;
 
 export const sharedRoutes = {
@@ -34,22 +35,13 @@ export const alumnaRoutes = {
   progreso: "/progreso",
   pliegues: "/pliegues",
   circunferencias: "/circunferencias",
-  asistente: "/asistente",
   tutoriales: "/tutoriales",
   logros: "/logros",
   bienvenida: "/bienvenida",
   reunion: "/reunion",
   miPerfil: "/mi-perfil",
-  mensajes: "/mensajes",
   biblioteca: "/biblioteca",
 } as const;
-
-export const MENSAJES_BORRADOR_PARAM = "borrador";
-
-export function alumnaMensajesRoute(borrador?: string) {
-  if (!borrador?.trim()) return alumnaRoutes.mensajes;
-  return `${alumnaRoutes.mensajes}?${MENSAJES_BORRADOR_PARAM}=${encodeURIComponent(borrador)}`;
-}
 
 export const profeRoutes = {
   panel: "/panel",
@@ -92,6 +84,14 @@ export function profeCatalogoTutorialesRoute() {
   return `${profeRoutes.catalogo}?tab=tutoriales`;
 }
 
+export function profeCatalogoPlaylistsRoute() {
+  return `${profeRoutes.catalogo}?tab=playlists`;
+}
+
+export function profeCatalogoVideosSemanaRoute() {
+  return `${profeRoutes.catalogo}?tab=videos-semana`;
+}
+
 export function profeCatalogoAgendaRoute() {
   return profeRoutes.agenda;
 }
@@ -114,8 +114,7 @@ export type AlumnaDetailTab =
   | "historial"
   | "seguimiento"
   | "alimentacion"
-  | "pliegues"
-  | "mensajes";
+  | "pliegues";
 
 export function profeAlumnaDetailTabRoute(
   id: string,
@@ -176,13 +175,6 @@ export function isPlanTemplateDetailPath(pathname: string) {
   return /^\/rutinas\/[^/]+$/.test(pathname);
 }
 
-export function isAsistentePath(pathname: string) {
-  return (
-    pathname === alumnaRoutes.asistente ||
-    pathname.startsWith(`${alumnaRoutes.asistente}/`)
-  );
-}
-
 export function isSameAlumnaDetailPath(pathname: string, alumnaId: string) {
   return pathname === `/alumnas/${alumnaId}`;
 }
@@ -195,6 +187,5 @@ export function getAlumnaDetailTabFromParam(
   if (tab === "seguimiento") return "seguimiento";
   if (tab === "alimentacion") return "alimentacion";
   if (tab === "pliegues") return "pliegues";
-  if (tab === "mensajes") return "mensajes";
   return "perfil";
 }

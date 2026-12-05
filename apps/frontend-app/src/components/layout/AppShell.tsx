@@ -10,7 +10,6 @@ import { PageTransition } from "./PageTransition";
 import { ProtectedBackground } from "./ProtectedBackground";
 import { AlumnaSchemeToggle } from "@/components/layout/AlumnaSchemeToggle";
 import { ProfeNotificacionesButton } from "@/features/profe/components/ProfeNotificacionesButton";
-import { AppAssistantProvider } from "@/features/alumna/components/assistant/AppAssistantProvider";
 import { useAuth } from "@/context/AuthContext";
 import { useColorScheme } from "@/context/ColorSchemeContext";
 import { useThemeClasses } from "@/context/ThemeContext";
@@ -133,7 +132,6 @@ export function AppShell({ children }: AppShellProps) {
   const studioChrome = userRole === "alumna" || userRole === "profe";
 
   return (
-    <AppAssistantProvider enabled={userRole === "alumna"}>
       <div
         className={shellClassName}
         data-color-scheme={studioChrome ? scheme : undefined}
@@ -158,6 +156,5 @@ export function AppShell({ children }: AppShellProps) {
         </div>
         <AppBottomNav />
       </div>
-    </AppAssistantProvider>
   );
 }
