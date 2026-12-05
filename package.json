@@ -11,6 +11,10 @@
     "dev": "turbo dev --filter=@ivisfit/frontend-app --filter=@ivisfit/backend-api",
     "dev:clean": "node apps/frontend-app/scripts/clean-dev-cache.mjs && turbo dev --filter=@ivisfit/frontend-app --filter=@ivisfit/backend-api",
     "build": "turbo build",
+    "build:api": "pnpm exec turbo run build --filter=@ivisfit/backend-api",
+    "docker:build": "docker build -t ivisfit/ivisapp:latest .",
+    "docker:push": "docker push ivisfit/ivisapp:latest",
+    "docker:publish": "pnpm run build:api && pnpm run docker:build && pnpm run docker:push",
     "lint": "turbo lint",
     "start": "turbo start"
   },
