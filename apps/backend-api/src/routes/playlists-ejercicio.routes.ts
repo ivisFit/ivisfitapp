@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   createPlaylistEjercicioSchema,
+  deletePlaylistEjercicioSchema,
   reorderPlaylistsEjercicioSchema,
   setPlaylistEjerciciosSchema,
   updatePlaylistEjercicioSchema,
@@ -14,6 +15,12 @@ export const playlistsEjercicioRouter = Router();
 
 playlistsEjercicioRouter.get("/", asyncHandler(playlistsEjercicioController.list));
 playlistsEjercicioRouter.get("/:id", asyncHandler(playlistsEjercicioController.getById));
+playlistsEjercicioRouter.post(
+  "/eliminar",
+  requireRole("profe"),
+  validateBody(deletePlaylistEjercicioSchema),
+  asyncHandler(playlistsEjercicioController.removeByBody),
+);
 playlistsEjercicioRouter.post(
   "/",
   requireRole("profe"),
@@ -37,6 +44,11 @@ playlistsEjercicioRouter.patch(
   requireRole("profe"),
   validateBody(setPlaylistEjerciciosSchema),
   asyncHandler(playlistsEjercicioController.setEjercicios),
+);
+playlistsEjercicioRouter.post(
+  "/:id/eliminar",
+  requireRole("profe"),
+  asyncHandler(playlistsEjercicioController.remove),
 );
 playlistsEjercicioRouter.delete(
   "/:id",

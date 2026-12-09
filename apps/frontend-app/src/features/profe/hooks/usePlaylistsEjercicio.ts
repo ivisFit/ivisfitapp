@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { apiFetch, formatApiError } from "@/lib/api";
+import { ApiError, apiFetch, formatApiError } from "@/lib/api";
 import { mapDocId } from "@/lib/map-doc-id";
 
 export type PlaylistEjercicio = {
@@ -36,6 +36,43 @@ function sortPlaylists(items: PlaylistEjercicio[]) {
     if (a.orden !== b.orden) return a.orden - b.orden;
     return a.titulo.localeCompare(b.titulo, "es");
   });
+}
+
+async function deletePlaylistOnServer(playlistId: string) {
+  const attempts: Array<() => Promise<void>> = [
+    () =>
+      apiFetch<void>("/api/playlists-ejercicio/eliminar", {
+        method: "POST",
+        body: JSON.stringify({ id: playlistId }),
+      }),
+    () =>
+      apiFetch<void>(`/api/playlists-ejercicio/${playlistId}`, {
+        method: "DELETE",
+      }),
+    () =>
+      apiFetch<void>(`/api/playlists-ejercicio/${playlistId}/eliminar`, {
+        method: "POST",
+      }),
+  ];
+
+  let lastError: unknown;
+  for (const attempt of attempts) {
+    try {
+      await attempt();
+      return;
+    } catch (err) {
+      lastError = err;
+      if (
+        err instanceof ApiError &&
+        (err.status === 404 || err.status === 405)
+      ) {
+        continue;
+      }
+      throw err;
+    }
+  }
+
+  throw lastError;
 }
 
 export function usePlaylistsEjercicio(enabled = true) {
@@ -167,9 +204,7 @@ export function usePlaylistsEjercicio(enabled = true) {
     setError(null);
 
     try {
-      await apiFetch<void>(`/api/playlists-ejercicio/${playlistId}`, {
-        method: "DELETE",
-      });
+      await deletePlaylistOnServer(playlistId);
       setPlaylists((current) => current.filter((pl) => pl.id !== playlistId));
       return true;
     } catch (err) {

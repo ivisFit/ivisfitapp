@@ -195,6 +195,7 @@ export {
   updatePlaylistEjercicioSchema,
   reorderPlaylistsEjercicioSchema,
   setPlaylistEjerciciosSchema,
+  deletePlaylistEjercicioSchema,
   type CreatePlaylistEjercicioInput,
   type UpdatePlaylistEjercicioInput,
   type SetPlaylistEjerciciosInput,

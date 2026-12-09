@@ -1,11 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 function getBackendOrigin(): string {
-  return (
+  let origin = (
     process.env.API_URL ??
     process.env.NEXT_PUBLIC_API_URL ??
     "http://localhost:4000"
   ).replace(/\/$/, "");
+
+  // API_URL debe ser solo el host (sin /api); evita /api/api/... en el proxy
+  if (origin.endsWith("/api")) {
+    origin = origin.slice(0, -4);
+  }
+
+  return origin;
 }
 
 /** Fetch API colapsa varios Set-Cookie en uno; hay que reenviarlos uno por uno. */

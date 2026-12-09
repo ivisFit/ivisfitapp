@@ -28,6 +28,12 @@ export const playlistsEjercicioController = {
     res.status(204).send();
   },
 
+  async removeByBody(req: Request, res: Response) {
+    const { id } = req.body as { id: string };
+    await playlistsEjercicioService.remove(id);
+    res.status(204).send();
+  },
+
   async reorder(req: Request, res: Response) {
     const { ids } = req.body as { ids: string[] };
     const items = await playlistsEjercicioService.reorder(ids);

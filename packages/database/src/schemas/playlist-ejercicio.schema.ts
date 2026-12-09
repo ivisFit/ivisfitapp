@@ -16,6 +16,10 @@ export const setPlaylistEjerciciosSchema = z.object({
   ejercicioIds: z.array(objectIdSchema),
 });
 
+export const deletePlaylistEjercicioSchema = z.object({
+  id: objectIdSchema,
+});
+
 export type CreatePlaylistEjercicioInput = z.infer<typeof createPlaylistEjercicioSchema>;
 export type UpdatePlaylistEjercicioInput = z.infer<typeof updatePlaylistEjercicioSchema>;
 export type SetPlaylistEjerciciosInput = z.infer<typeof setPlaylistEjerciciosSchema>;
