@@ -88,6 +88,30 @@ export function profeCatalogoPlaylistsRoute() {
   return `${profeRoutes.catalogo}?tab=playlists`;
 }
 
+export function profeCatalogoPlaylistRoute(playlistId: string) {
+  return `${profeRoutes.catalogo}/playlists/${encodeURIComponent(playlistId)}`;
+}
+
+function normalizeCatalogoPath(pathname: string) {
+  if (!pathname || pathname === "/") return "/";
+  return pathname.replace(/\/$/, "") || "/";
+}
+
+export function getCatalogoPlaylistIdFromPath(pathname: string): string | null {
+  const current = normalizeCatalogoPath(pathname);
+  const match = current.match(/^\/catalogo\/playlists\/([^/]+)$/);
+  if (!match?.[1]) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return match[1];
+  }
+}
+
+export function isCatalogoPlaylistDetailPath(pathname: string): boolean {
+  return getCatalogoPlaylistIdFromPath(pathname) !== null;
+}
+
 export function profeCatalogoVideosSemanaRoute() {
   return `${profeRoutes.catalogo}?tab=videos-semana`;
 }

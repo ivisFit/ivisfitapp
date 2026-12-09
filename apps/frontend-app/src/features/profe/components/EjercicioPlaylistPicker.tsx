@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components";
 import { usePlaylistsEjercicio, type PlaylistEjercicio } from "@/features/profe/hooks/usePlaylistsEjercicio";
 import { useBancoEjercicios, type BancoEjercicio } from "@/features/profe/hooks/useBancoEjercicios";
+import { profeCatalogoPlaylistsRoute } from "@/routes/paths";
 
 type EjercicioPlaylistPickerProps = {
   selectedId: string;
@@ -18,12 +20,16 @@ export function EjercicioPlaylistPicker({
   autoFocus,
   onSelect,
 }: EjercicioPlaylistPickerProps) {
-  const { playlists, loading: loadingPlaylists } = usePlaylistsEjercicio();
+  const { playlists, loading: loadingPlaylists, refetch } = usePlaylistsEjercicio();
   const { ejercicios, loading: loadingEjercicios } = useBancoEjercicios();
   const [playlistId, setPlaylistId] = useState<string | null>(null);
   const [step, setStep] = useState<"playlist" | "ejercicio">(
     selectedId ? "ejercicio" : "playlist",
   );
+
+  useEffect(() => {
+    void refetch();
+  }, [refetch]);
 
   const selectedPlaylist: PlaylistEjercicio | undefined = useMemo(
     () => playlists.find((p) => p.id === playlistId),
@@ -37,6 +43,8 @@ export function EjercicioPlaylistPicker({
   }, [ejercicios, selectedPlaylist]);
 
   const selected = ejercicios.find((ej) => ej.id === selectedId);
+
+  const catalogoPlaylistsHref = profeCatalogoPlaylistsRoute();
 
   if (selected && step === "ejercicio" && !playlistId) {
     return (
@@ -61,12 +69,13 @@ export function EjercicioPlaylistPicker({
     return (
       <div className="ejercicio-playlist-picker">
         <p className="field__label">Elegí playlist</p>
-        {loadingPlaylists ? <p>Cargando playlists…</p> : null}
-        <ul className="ejercicio-playlist-picker__list" role="listbox">
+        {loadingPlaylists ? <p className="field__hint">Cargando playlists…</p> : null}
+        <ul className="playlist-chip-list ejercicio-playlist-picker__list" role="listbox" aria-label="Playlists">
           {playlists.map((pl) => (
-            <li key={pl.id}>
+            <li key={pl.id} role="option" aria-selected={false}>
               <button
                 type="button"
+                className="playlist-chip"
                 disabled={disabled}
                 autoFocus={autoFocus && pl.id === playlists[0]?.id}
                 onClick={() => {
@@ -75,13 +84,19 @@ export function EjercicioPlaylistPicker({
                 }}
               >
                 {pl.titulo}
-                <span>{pl.ejercicioIds.length} ejercicios</span>
+                <span className="playlist-chip__count">{pl.ejercicioIds.length}</span>
               </button>
             </li>
           ))}
         </ul>
         {playlists.length === 0 && !loadingPlaylists ? (
-          <p className="field__hint">Creá playlists en Catálogo → Playlist.</p>
+          <p className="field__hint">
+            Todavía no hay playlists.{" "}
+            <Link href={catalogoPlaylistsHref} className="auth-link">
+              Creá una en Catálogo → Playlists
+            </Link>{" "}
+            y asignale ejercicios del banco.
+          </p>
         ) : null}
       </div>
     );
@@ -92,12 +107,13 @@ export function EjercicioPlaylistPicker({
       <Button type="button" variant="ghost" disabled={disabled} onClick={() => setStep("playlist")}>
         ← {selectedPlaylist?.titulo}
       </Button>
-      {loadingEjercicios ? <p>Cargando ejercicios…</p> : null}
-      <ul className="ejercicio-playlist-picker__list" role="listbox">
+      {loadingEjercicios ? <p className="field__hint">Cargando ejercicios…</p> : null}
+      <ul className="ejercicio-playlist-picker__list" role="listbox" aria-label="Ejercicios de la playlist">
         {ejerciciosEnPlaylist.map((ej) => (
-          <li key={ej.id}>
+          <li key={ej.id} role="option" aria-selected={ej.id === selectedId}>
             <button
               type="button"
+              className="playlist-picker__option"
               disabled={disabled}
               onClick={() => onSelect(ej)}
             >
@@ -107,7 +123,13 @@ export function EjercicioPlaylistPicker({
         ))}
       </ul>
       {ejerciciosEnPlaylist.length === 0 ? (
-        <p className="field__hint">Esta playlist no tiene ejercicios todavía.</p>
+        <p className="field__hint">
+          Esta playlist no tiene ejercicios todavía.{" "}
+          <Link href={catalogoPlaylistsHref} className="auth-link">
+            Asignálos en Catálogo → Playlists
+          </Link>
+          .
+        </p>
       ) : null}
     </div>
   );

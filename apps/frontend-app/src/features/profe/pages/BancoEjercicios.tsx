@@ -208,9 +208,9 @@ export function BancoEjercicios({
             {playlists.length === 0 ? (
               <p className="field__hint">Creá playlists en la pestaña Playlist del catálogo.</p>
             ) : (
-              <ul className="ejercicio-form__playlists">
+              <ul className="playlist-checklist ejercicio-form__playlists">
                 {playlists.map((pl) => (
-                  <li key={pl.id}>
+                  <li key={pl.id} className="playlist-checklist__row">
                     <label>
                       <input
                         type="checkbox"
@@ -224,7 +224,7 @@ export function BancoEjercicios({
                           }));
                         }}
                       />
-                      {pl.titulo}
+                      <span>{pl.titulo}</span>
                     </label>
                   </li>
                 ))}

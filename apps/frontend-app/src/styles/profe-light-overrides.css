@@ -313,13 +313,45 @@ html[data-profe-color-scheme="light"] .alumna-sheet-modal__close:hover {
 }
 
 .app-shell--profe[data-color-scheme="light"] .ejercicio-item,
-.app-shell--profe[data-color-scheme="light"] .alimento-item {
+.app-shell--profe[data-color-scheme="light"] .alimento-item,
+.app-shell--profe[data-color-scheme="light"] .playlist-checklist__row label,
+.app-shell--profe[data-color-scheme="light"] .playlist-picker__option {
   background: rgb(255 255 255 / 82%);
 }
 
 .app-shell--profe[data-color-scheme="light"] .ejercicio-item:hover,
-.app-shell--profe[data-color-scheme="light"] .alimento-item:hover {
+.app-shell--profe[data-color-scheme="light"] .alimento-item:hover,
+.app-shell--profe[data-color-scheme="light"] .playlist-checklist__row label:hover,
+.app-shell--profe[data-color-scheme="light"] .playlist-picker__option:hover:not(:disabled) {
   background: #fff;
+}
+
+.app-shell--profe[data-color-scheme="light"] .playlist-catalog-list__item {
+  background: rgb(255 255 255 / 82%);
+}
+
+.app-shell--profe[data-color-scheme="light"] .playlist-catalog-list__item:hover {
+  background: #fff;
+}
+
+.app-shell--profe[data-color-scheme="light"] .playlist-chip {
+  background: rgb(255 255 255 / 78%);
+  color: var(--color-text-muted);
+}
+
+.app-shell--profe[data-color-scheme="light"] .playlist-chip:hover:not(:disabled),
+.app-shell--profe[data-color-scheme="light"] .playlist-chip.is-selected {
+  background: rgb(253 201 21 / 14%);
+  color: var(--color-text);
+}
+
+.app-shell--profe[data-color-scheme="light"] .gestion-playlists__success {
+  color: rgb(120 80 10 / 95%);
+  background: rgb(253 201 21 / 12%);
+}
+
+.app-shell--profe[data-color-scheme="light"] .gestion-playlists__empty-banner {
+  background: rgb(255 255 255 / 55%);
 }
 
 .app-shell--profe[data-color-scheme="light"] .ejercicio-item__header h3,

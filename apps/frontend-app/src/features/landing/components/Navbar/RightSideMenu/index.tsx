@@ -1,18 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import type { KeyboardEvent, MouseEvent } from "react";
-import {
-  Toolbar,
-  IconButton,
-  Drawer,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
-  Box,
-  CssBaseline,
-} from "@mui/material";
+import { useEffect, useState } from "react";
+import type {
+  CSSProperties,
+  KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+} from "react";
+import { Toolbar, IconButton, Box } from "@mui/material";
 import {
   Menu as MenuIcon,
   Home as HomeIcon,
@@ -24,10 +18,14 @@ import {
 } from "@mui/icons-material";
 import { LandingAuthButtons } from "@/features/landing/components/LandingAuthButtons";
 
+import "./BottomSheetMenu.css";
+
 export const RightSideMenu = () => {
   const [open, setOpen] = useState(false);
 
-  const toggleDrawer = (isOpen: boolean) => (event: KeyboardEvent | MouseEvent) => {
+  const toggleMenu = (isOpen: boolean) => (
+    event: ReactKeyboardEvent | ReactMouseEvent
+  ) => {
     if ("key" in event && (event.key === "Tab" || event.key === "Shift")) {
       return;
     }
@@ -42,16 +40,34 @@ export const RightSideMenu = () => {
     { text: "Contacto", icon: <Contacts />, ancla: "#contacto" },
   ];
 
+  // Bloquear scroll del body mientras el bottom sheet está abierto
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   return (
     <Box sx={{ display: "flex" }}>
-      <CssBaseline />
       <Toolbar>
         <IconButton
           edge="end"
           color="inherit"
           aria-label="Abrir menú de navegación"
           aria-expanded={open}
-          onClick={toggleDrawer(true)}
+          onClick={toggleMenu(true)}
           sx={{
             ml: 2,
             minWidth: 44,
@@ -66,59 +82,55 @@ export const RightSideMenu = () => {
         </IconButton>
       </Toolbar>
 
-      <Drawer
-        anchor="right"
-        open={open}
-        onClose={toggleDrawer(false)}
-        sx={{
-          "& .MuiDrawer-paper": {
-            width: 280,
-            backgroundColor: "var(--brand-paper)",
-            boxShadow: "0 0 24px rgb(0 0 0 / 12%)",
-          },
-        }}
-      >
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "flex-end",
-            p: 1,
-          }}
-        >
-          <IconButton
-            onClick={toggleDrawer(false)}
-            aria-label="Cerrar menú"
-            sx={{
-              minWidth: 44,
-              minHeight: 44,
-              "&:focus-visible": {
-                outline: "2px solid var(--brand-gold-soft)",
-                outlineOffset: 2,
-              },
-            }}
+      {open && (
+        <>
+          <div
+            className={`navbar-bottom-sheet__backdrop ${
+              open ? "navbar-bottom-sheet__backdrop--open" : ""
+            }`}
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
+          <section
+            className={`navbar-bottom-sheet__panel ${
+              open ? "navbar-bottom-sheet__panel--open" : ""
+            }`}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú de navegación"
           >
-            <CloseIcon />
-          </IconButton>
-        </Box>
-        <List component="nav" aria-label="Navegación principal">
-          {menuItems.map((item) => (
-            <a
-              key={item.text}
-              href={item.ancla}
-              className="landing-drawer-link"
-              onClick={() => setOpen(false)}
-            >
-              <ListItem className="landing-drawer-item" sx={{ minHeight: 48 }}>
-                <ListItemIcon sx={{ color: "var(--brand-gold-soft)", minWidth: 40 }}>
-                  {item.icon}
-                </ListItemIcon>
-                <ListItemText primary={item.text} />
-              </ListItem>
-            </a>
-          ))}
-        </List>
-        <LandingAuthButtons variant="drawer" onNavigate={() => setOpen(false)} />
-      </Drawer>
+            <header className="navbar-bottom-sheet__header">
+              <h2 className="navbar-bottom-sheet__title">Menú</h2>
+              <button
+                type="button"
+                className="navbar-bottom-sheet__close"
+                onClick={() => setOpen(false)}
+                aria-label="Cerrar menú"
+              >
+                <CloseIcon sx={{ width: 24, height: 24 }} />
+              </button>
+            </header>
+            <ul className="navbar-bottom-sheet__list">
+              {menuItems.map((item, index) => (
+                <li key={item.text} className="navbar-bottom-sheet__list-item">
+                  <a
+                    href={item.ancla}
+                    className="navbar-bottom-sheet__item"
+                    onClick={() => setOpen(false)}
+                    style={{ "--item-delay": `${index * 60 + 80}ms` } as CSSProperties }
+                  >
+                    <span className="navbar-bottom-sheet__item-icon">
+                      {item.icon}
+                    </span>
+                    <span className="navbar-bottom-sheet__item-label">{item.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <LandingAuthButtons variant="drawer" onNavigate={() => setOpen(false)} />
+          </section>
+        </>
+      )}
     </Box>
   );
 };

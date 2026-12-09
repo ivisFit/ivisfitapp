@@ -16,6 +16,11 @@ export function isNavLinkActive(pathname: string, href: string) {
     return true;
   }
 
+  const catalogoHref = normalizePath(profeRoutes.catalogo);
+  if (target === catalogoHref && current.startsWith(`${catalogoHref}/`)) {
+    return true;
+  }
+
   return false;
 }
 

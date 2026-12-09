@@ -12,6 +12,17 @@ export function errorHandler(
     typeof error === "object" &&
     error !== null &&
     "type" in error &&
+    (error as { type?: string }).type === "entity.parse.failed"
+  ) {
+    return res.status(400).json({
+      error: "El cuerpo de la solicitud no es JSON válido.",
+    });
+  }
+
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "type" in error &&
     (error as { type?: string }).type === "entity.too.large"
   ) {
     const path = _req.originalUrl ?? "";

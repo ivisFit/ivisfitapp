@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ProfeChromeTabs } from "@/features/profe/components/ProfeChromeTabs";
 import { BancoEjercicios } from "@/features/profe/pages/BancoEjercicios";
 import { GestionAlimentos } from "@/features/profe/pages/GestionAlimentos";
@@ -10,6 +10,7 @@ import { GestionPlaylists } from "@/features/profe/pages/GestionPlaylists";
 import { GestionVideosSemana } from "@/features/profe/pages/GestionVideosSemana";
 import {
   profeCatalogoAlimentosRoute,
+  getCatalogoPlaylistIdFromPath,
   profeCatalogoPlaylistsRoute,
   profeCatalogoTutorialesRoute,
   profeCatalogoVideosSemanaRoute,
@@ -29,10 +30,13 @@ function getTabFromSearchParams(
   return "ejercicios";
 }
 
-export function CatalogoView() {
+export function CatalogoView({ playlistId: playlistIdProp }: { playlistId?: string } = {}) {
   const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
-  const tab = getTabFromSearchParams(searchParams);
+  const playlistIdFromPath = getCatalogoPlaylistIdFromPath(pathname ?? "");
+  const playlistId = playlistIdProp ?? playlistIdFromPath ?? undefined;
+  const tab = playlistId ? "playlists" : getTabFromSearchParams(searchParams);
   const ejerciciosRefetchRef = useRef<() => void>(() => {});
   const alimentosRefetchRef = useRef<() => void>(() => {});
   const tutorialesRefetchRef = useRef<() => void>(() => {});
@@ -186,7 +190,7 @@ export function CatalogoView() {
             role="tabpanel"
             aria-labelledby="catalogo-tab-playlists"
           >
-            <GestionPlaylists embedded />
+            <GestionPlaylists embedded playlistId={playlistId ?? null} />
           </div>
         ) : null}
 

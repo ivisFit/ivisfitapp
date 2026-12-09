@@ -172,14 +172,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  turbopack: {},
-  webpack: (config) => {
-    config.module.rules.push({
-      test: /\.(mp4|webm|ogg)$/i,
-      type: "asset/resource",
-    });
-    return config;
-  },
   async redirects() {
     return [
       { source: "/admin", destination: "/panel", permanent: true },

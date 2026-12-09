@@ -2,30 +2,25 @@
 
 import { FormEvent, useState } from "react";
 import { Button, Input } from "@/components";
+import { FeedbackModal } from "@/components/FeedbackModal";
 import { useVideosSemana } from "@/features/profe/hooks/useVideosSemana";
-import { apiFetch } from "@/lib/api";
 
 export function GestionVideosSemana({ embedded = false }: { embedded?: boolean }) {
-  const { videos, loading, refetch } = useVideosSemana();
+  const { videos, loading, error, actionId, createVideo, clearError } = useVideosSemana();
   const [titulo, setTitulo] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
-  const [saving, setSaving] = useState(false);
+
+  const isCreating = actionId === "create";
 
   async function handleCreate(event: FormEvent) {
     event.preventDefault();
-    if (saving) return;
-    setSaving(true);
-    try {
-      await apiFetch("/api/videos-semana", {
-        method: "POST",
-        body: JSON.stringify({ titulo: titulo.trim(), videoUrl: videoUrl.trim() }),
-      });
-      setTitulo("");
-      setVideoUrl("");
-      await refetch();
-    } finally {
-      setSaving(false);
-    }
+    if (isCreating) return;
+
+    const ok = await createVideo({ titulo, videoUrl });
+    if (!ok) return;
+
+    setTitulo("");
+    setVideoUrl("");
   }
 
   return (
@@ -39,9 +34,11 @@ export function GestionVideosSemana({ embedded = false }: { embedded?: boolean }
           onChange={(e) => setVideoUrl(e.target.value)}
           required
         />
-        <Button type="submit" disabled={saving}>
-          Guardar video
-        </Button>
+        <div className="ejercicio-form__actions">
+          <Button type="submit" disabled={isCreating}>
+            {isCreating ? "Guardando…" : "Guardar video"}
+          </Button>
+        </div>
       </form>
       {loading ? <p>Cargando…</p> : null}
       <ul>
@@ -51,6 +48,7 @@ export function GestionVideosSemana({ embedded = false }: { embedded?: boolean }
           </li>
         ))}
       </ul>
+      <FeedbackModal message={error} onClose={clearError} />
     </section>
   );
 }
