@@ -1,0 +1,113 @@
+
+> @ivisfit/frontend-app@1.0.0 build C:\Users\Gastu\Desktop\RepoIvis\apps\frontend-app
+> next build
+
+   ▲ Next.js 15.5.18
+   - Environments: .env.local, .env
+   - Experiments (use with caution):
+     ✓ viewTransition
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ✓ (pwa) Compiling for server...
+ ✓ (pwa) Compiling for server...
+ ✓ (pwa) Compiling for client (static)...
+ ○ (pwa) Service worker: C:\Users\Gastu\Desktop\RepoIvis\apps\frontend-app\public\sw.js
+ ○ (pwa)   URL: /sw.js
+ ○ (pwa)   Scope: /
+ ○ (pwa) This app will fallback to these precached routes when fetching from the cache and the network fails:
+ ○ (pwa)   Documents (pages): /offline
+ ⚠ Compiled with warnings in 2.4min
+
+../../node_modules/.pnpm/mongodb@6.20.0/node_modules/mongodb/lib/deps.js
+Module not found: Can't resolve 'aws4' in 'C:\Users\Gastu\Desktop\RepoIvis\node_modules\.pnpm\mongodb@6.20.0\node_modules\mongodb\lib'
+
+Import trace for requested module:
+../../node_modules/.pnpm/mongodb@6.20.0/node_modules/mongodb/lib/deps.js
+../../node_modules/.pnpm/mongodb@6.20.0/node_modules/mongodb/lib/client-side-encryption/client_encryption.js
+../../node_modules/.pnpm/mongodb@6.20.0/node_modules/mongodb/lib/index.js
+../../packages/auth/dist/mongo.js
+../../packages/auth/dist/index.js
+./src/config/cms.config.ts
+./src/lib/preview-cms/lib/site-content-admin.ts
+./src/app/api/site-content/admin/route.ts
+
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/42) ...
+   Generating static pages (10/42) 
+   Generating static pages (20/42) 
+   Generating static pages (31/42) 
+ ✓ Generating static pages (42/42)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                  Size  First Load JS  Revalidate  Expire
+┌ ○ /                                       207 B         220 kB          5m      1y
+├ ○ /_not-found                              1 kB         120 kB
+├ ƒ /[slug]                                 200 B         202 kB
+├ ○ /admisiones                             167 B         120 kB
+├ ○ /agenda                               7.37 kB         170 kB
+├ ○ /ajustes                              4.99 kB         168 kB
+├ ○ /alimentacion                           234 B         196 kB
+├ ○ /alimentacion/compras                   349 B         196 kB
+├ ○ /alimentacion/objetivo                  363 B         196 kB
+├ ○ /alumnas                              6.17 kB         169 kB
+├ ƒ /alumnas/[id]                         30.8 kB         206 kB
+├ ƒ /alumnas/[id]/alimentacion              167 B         120 kB
+├ ƒ /alumnas/[id]/alimentacion/comidas    18.8 kB         205 kB
+├ ƒ /alumnas/[id]/alimentacion/objetivos   8.5 kB         191 kB
+├ ƒ /alumnas/[id]/alimentacion/perfil      5.3 kB         179 kB
+├ ƒ /alumnas/[id]/alimentacion/revisar    7.29 kB         200 kB
+├ ƒ /alumnas/[id]/pliegues                  167 B         120 kB
+├ ƒ /alumnas/[id]/pliegues/fotos          6.44 kB         149 kB
+├ ƒ /alumnas/[id]/seguimiento               167 B         120 kB
+├ ○ /animaciones                          2.14 kB         121 kB
+├ ƒ /api/[...path]                          167 B         120 kB
+├ ƒ /api/site-content/admin                 167 B         120 kB
+├ ƒ /api/site-content/admin/[locale]        167 B         120 kB
+├ ƒ /api/site-content/upload                167 B         120 kB
+├ ƒ /api/uploads/[...path]                  167 B         120 kB
+├ ○ /apple-icon.png                           0 B            0 B
+├ ○ /automatizaciones                       167 B         120 kB
+├ ○ /biblioteca                           6.15 kB         145 kB
+├ ○ /bienvenida                            3.3 kB         166 kB
+├ ○ /catalogo                               184 B         197 kB
+├ ƒ /catalogo/playlists/[id]                184 B         197 kB
+├ ○ /circunferencias                      10.5 kB         182 kB
+├ ○ /cms-preview                          6.48 kB         232 kB
+├ ○ /ejercicios                             167 B         120 kB
+├ ○ /evaluacion-nutricional               6.17 kB         175 kB
+├ ○ /gestion-alimentos                      167 B         120 kB
+├ ○ /icon.png                                 0 B            0 B
+├ ○ /leads-chatbot                          167 B         120 kB
+├ ○ /login                                 3.7 kB         166 kB
+├ ○ /login/recuperar                      1.58 kB         164 kB
+├ ○ /login/restablecer                    1.76 kB         165 kB
+├ ○ /logros                               5.45 kB         134 kB
+├ ○ /mi-perfil                            22.8 kB         187 kB
+├ ○ /notificaciones                       4.42 kB         124 kB
+├ ○ /offline                                510 B         120 kB
+├ ƒ /panel                                11.6 kB         150 kB
+├ ○ /pliegues                             6.66 kB         134 kB
+├ ○ /politica-uso-ia                        185 B         123 kB
+├ ○ /progreso                              6.1 kB         165 kB
+├ ○ /registro                             5.49 kB         168 kB
+├ ○ /reunion                               5.5 kB         143 kB
+├ ○ /rutina                               7.23 kB         199 kB
+├ ○ /rutinas                              6.31 kB         129 kB
+├ ƒ /rutinas/[id]                         23.5 kB         235 kB
+├ ○ /solicitud-pendiente                     3 kB         166 kB
+├ ○ /tutoriales                           4.35 kB         167 kB
+└ ○ /web-config                           14.8 kB         192 kB
++ First Load JS shared by all              119 kB
+  ├ chunks/3248-57c514db09688d9f.js       49.1 kB
+  ├ chunks/f451fbdf-b81c156c164eee3f.js   66.2 kB
+  └ other shared chunks (total)           3.98 kB
+
+
+ƒ Middleware                              34.2 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

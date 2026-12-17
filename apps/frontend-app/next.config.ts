@@ -31,8 +31,9 @@ const pwaConfig = {
   dest: "public",
   register: true,
   reloadOnOnline: false,
-  dynamicStartUrl: true,
-  dynamicStartUrlRedirect: "/login",
+  // Avoid next-pwa injecting async cacheWillUpdate (missing helpers in sw.js).
+  cacheStartUrl: true,
+  dynamicStartUrl: false,
   disable: process.env.NODE_ENV === "development",
   buildExcludes: [/middleware-manifest\.json$/],
   publicExcludes: [
@@ -45,24 +46,36 @@ const pwaConfig = {
     document: "/offline",
   },
   workboxOptions: {
-    skipWaiting: false,
+    // Activate immediately so a broken SW cannot stay in waiting forever.
+    skipWaiting: true,
     clientsClaim: true,
-    navigationPreload: true,
+    navigationPreload: false,
+    // Keep native async/await in the generated SW; older targets emit
+    // `_async_to_generator` without bundling the helper.
+    babelPresetEnvTargets: [
+      "chrome >= 67",
+      "edge >= 79",
+      "firefox >= 65",
+      "safari >= 11.1",
+    ],
     maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
     // Keep source maps and webpack manifests out of precache, but include
     // the small local woff2 files. next-pwa drops those fonts by default.
     exclude: [/\.map$/, /^manifest.*\.js$/],
     manifestTransforms: [
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      async (manifestEntries: any) => {
+      (manifestEntries: any) => {
         const manifest = manifestEntries.filter(({ url }: { url: string }) =>
           shouldPrecacheManifestUrl(url),
         );
         return { manifest, warnings: [] };
       },
     ],
+    // Workbox types require Promise-returning plugins; ours return Promises
+    // without `async` so next-pwa does not emit missing helper calls in sw.js.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    runtimeCaching: pwaRuntimeCaching as any,
   },
-  runtimeCaching: pwaRuntimeCaching,
 };
 
 const nextConfig: NextConfig = {
@@ -106,6 +119,19 @@ const nextConfig: NextConfig = {
 
     return [
       ...prodStaticCache,
+      {
+        source: "/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+          {
+            key: "Service-Worker-Allowed",
+            value: "/",
+          },
+        ],
+      },
       {
         source: "/manifest.json",
         headers: [

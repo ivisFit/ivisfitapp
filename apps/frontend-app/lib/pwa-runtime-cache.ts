@@ -6,6 +6,13 @@ type RouteContext = {
   sameOrigin: boolean;
 };
 
+type WorkboxPlugin = {
+  cacheWillUpdate?: (context: {
+    response?: Response;
+  }) => Response | null | undefined;
+  handlerDidError?: (context: { request: Request }) => Response | Promise<Response | undefined>;
+};
+
 type RuntimeCachingRule = {
   urlPattern: RegExp | ((context: RouteContext) => boolean);
   handler: "CacheFirst" | "StaleWhileRevalidate" | "NetworkFirst" | "NetworkOnly";
@@ -19,8 +26,43 @@ type RuntimeCachingRule = {
     };
     networkTimeoutSeconds?: number;
     rangeRequests?: boolean;
+    plugins?: WorkboxPlugin[];
   };
 };
+
+/**
+ * Offline fallback must stay synchronous (return a Promise, never `async`).
+ * next-pwa stringifies these plugins into sw.js; an `async` function gets
+ * compiled to `_async_to_generator` / `__async_to_generator` without helpers
+ * and the service worker crashes on every request.
+ */
+function offlineFallbackPlugin(): WorkboxPlugin {
+  return {
+    handlerDidError: function handlerDidError(context: { request: Request }) {
+      const request = context.request;
+      const worker = self as typeof self & {
+        fallback?: (req: Request) => Promise<Response | undefined>;
+      };
+      if (typeof worker !== "undefined" && typeof worker.fallback === "function") {
+        return worker.fallback(request);
+      }
+      return Response.error();
+    },
+  };
+}
+
+const OFFLINE_FALLBACK_PLUGIN = offlineFallbackPlugin();
+
+function withOfflineFallback(rule: RuntimeCachingRule): RuntimeCachingRule {
+  const options = rule.options ?? { cacheName: "default" };
+  return {
+    ...rule,
+    options: {
+      ...options,
+      plugins: [...(options.plugins ?? []), OFFLINE_FALLBACK_PLUGIN],
+    },
+  };
+}
 
 /**
  * Ordered Workbox routes for the installed PWA.
@@ -29,7 +71,7 @@ type RuntimeCachingRule = {
  * use Stale-While-Revalidate. Documents fall back to cache after 3s, and
  * `/api` stays NetworkOnly so private responses are never stored.
  */
-export const pwaRuntimeCaching: RuntimeCachingRule[] = [
+const runtimeCachingRules: RuntimeCachingRule[] = [
   {
     urlPattern: /^https:\/\/fonts\.(?:gstatic)\.com\/.*/i,
     handler: "CacheFirst",
@@ -259,3 +301,6 @@ export const pwaRuntimeCaching: RuntimeCachingRule[] = [
     },
   },
 ];
+
+export const pwaRuntimeCaching: RuntimeCachingRule[] =
+  runtimeCachingRules.map(withOfflineFallback);

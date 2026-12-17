@@ -14,6 +14,11 @@ COPY packages ./packages
 RUN pnpm install --frozen-lockfile
 RUN pnpm exec turbo run build --filter=@ivisfit/backend-api
 RUN pnpm deploy --filter=@ivisfit/backend-api --prod /deploy
+# pnpm deploy ships source for workspace packages but not tsc output — copy dist for runtime
+RUN cp -r apps/backend-api/dist /deploy/dist \
+  && cp -r packages/database/dist /deploy/node_modules/@ivisfit/database/dist \
+  && cp -r packages/auth/dist /deploy/node_modules/@ivisfit/auth/dist \
+  && cp -r packages/mail/dist /deploy/node_modules/@ivisfit/mail/dist
 
 FROM base AS runner
 ENV NODE_ENV=production
